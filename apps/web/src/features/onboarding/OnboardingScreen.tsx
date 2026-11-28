@@ -9,7 +9,7 @@ import type { FirstSetup } from "@/shared/session";
 import { forgetFirstSetup, readFirstSetup } from "@/shared/session";
 import { OTLP_PROTOCOL } from "@/shared/setup-docs";
 import type { FirstTrace } from "./api";
-import { useFirstTrace } from "./api";
+import { useDeploymentEndpoint, useFirstTrace } from "./api";
 import { SetupGuides } from "./SetupGuides";
 import { Waiting } from "./Waiting";
 
@@ -23,7 +23,8 @@ import { Waiting } from "./Waiting";
 
 const KEY_HEADER = "x-nexovue-key";
 /** Stand in for the real values when this screen is reached without them to show. */
-const KEY_PLACEHOLDER = "nvk_live_…";
+/** The key is shown once, at sign-up; without it, the line reads as one to fill in. */
+const KEY_PLACEHOLDER = "<your key>";
 const ENDPOINT_PLACEHOLDER = "https://…";
 
 /**
@@ -42,10 +43,12 @@ export function OnboardingScreen() {
 
   const projectId = setup?.projectId ?? projects.data?.[0]?.id;
   const firstTrace = useFirstTrace(projectId);
+  const deployment = useDeploymentEndpoint();
 
   return (
     <OnboardingView
       setup={setup}
+      deploymentEndpoint={deployment.data?.otlp_endpoint}
       arrived={firstTrace.data}
       failed={firstTrace.isError}
       silent={silent}
@@ -67,13 +70,21 @@ function useSilence(ms: number): boolean {
 
 export interface OnboardingViewProps {
   setup: FirstSetup | undefined;
+  /** This deployment's own endpoint, for when there is no sign-up handoff. */
+  deploymentEndpoint: string | undefined;
   arrived: FirstTrace | undefined;
   failed: boolean;
   silent: boolean;
 }
 
-export function OnboardingView({ setup, arrived, failed, silent }: OnboardingViewProps) {
-  const endpoint = setup?.otlpEndpoint ?? ENDPOINT_PLACEHOLDER;
+export function OnboardingView({
+  setup,
+  deploymentEndpoint,
+  arrived,
+  failed,
+  silent,
+}: OnboardingViewProps) {
+  const endpoint = setup?.otlpEndpoint ?? deploymentEndpoint ?? ENDPOINT_PLACEHOLDER;
   const variables = [
     { line: `OTEL_EXPORTER_OTLP_ENDPOINT=${endpoint}`, label: "endpoint variable" },
     {

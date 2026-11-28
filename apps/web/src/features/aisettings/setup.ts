@@ -9,6 +9,8 @@ export type SetupPlace = "provider" | "fixes" | "github";
 
 export interface SetupStep {
   title: string;
+  /** The words on the step's button while it is next. */
+  action: string;
   detail: string;
   done: boolean;
   /** The first step not done: the page's one filled button. */
@@ -43,7 +45,11 @@ export function setupSteps(input: SetupInput): SetupStep[] {
 }
 
 function provider({ provider: saved }: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "AI provider", where: "provider" as const };
+  const base = {
+    title: "AI provider",
+    action: "Set up the AI provider",
+    where: "provider" as const,
+  };
   if (saved === null) return { ...base, detail: "No provider yet", done: false };
   return {
     ...base,
@@ -53,7 +59,7 @@ function provider({ provider: saved }: SetupInput): Omit<SetupStep, "next"> {
 }
 
 function issuesApp({ issuesApp: app }: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "GitHub for issues", where: "github" as const };
+  const base = { title: "GitHub for issues", action: "Connect GitHub", where: "github" as const };
   if (app === null) return { ...base, detail: "Not connected", done: false };
   const working = app.state === "working";
   return {
@@ -66,7 +72,11 @@ function issuesApp({ issuesApp: app }: SetupInput): Omit<SetupStep, "next"> {
 }
 
 function codeApp({ codeApp: app }: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "GitHub for code", where: "github" as const };
+  const base = {
+    title: "GitHub for code",
+    action: "Set up GitHub for code",
+    where: "github" as const,
+  };
   if (app === null || app.state === null) return { ...base, detail: "Not set up", done: false };
   const working = app.state === "working" && app.repositories > 0;
   return {
@@ -79,7 +89,11 @@ function codeApp({ codeApp: app }: SetupInput): Omit<SetupStep, "next"> {
 }
 
 function locations({ locations: counts }: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "Where each service's code lives", where: "github" as const };
+  const base = {
+    title: "Where each service's code lives",
+    action: "Say where code lives",
+    where: "github" as const,
+  };
   if (counts === null || counts.total === 0) {
     return { ...base, detail: "No services seen yet", done: false };
   }
@@ -95,7 +109,11 @@ function locations({ locations: counts }: SetupInput): Omit<SetupStep, "next"> {
 }
 
 function consent(input: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "Owner agreed to send code", where: "fixes" as const };
+  const base = {
+    title: "Owner agreed to send code",
+    action: "Agree to send code",
+    where: "fixes" as const,
+  };
   if (input.consentedFolders === 0)
     return { ...base, detail: "No owner has agreed yet", done: false };
   const repositories = input.consentedRepositories;
@@ -111,7 +129,11 @@ function consent(input: SetupInput): Omit<SetupStep, "next"> {
 }
 
 function draftsStep(input: SetupInput): Omit<SetupStep, "next"> {
-  const base = { title: "Draft pull requests", where: "fixes" as const };
+  const base = {
+    title: "Draft pull requests",
+    action: "Allow draft pull requests",
+    where: "fixes" as const,
+  };
   if (input.draftRepositories === 0) {
     return {
       ...base,

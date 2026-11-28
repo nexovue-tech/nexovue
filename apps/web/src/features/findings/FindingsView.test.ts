@@ -283,6 +283,17 @@ describe("the feed leads when there is anything in it", () => {
       expect(container.textContent).toContain("send deploys to get deploy facts");
     });
 
+    it("promises no likely cause by a date, since a cause waits on its rule's measured accuracy", async () => {
+      // rc.2's empty feed said deploy causes "can reach likely" after 7 days, while no cause
+      // rule was released: a promise the release could not keep.
+      const text = (await render({ findings: [] })).textContent ?? "";
+
+      expect(text).not.toContain("7 days");
+      expect(text).toContain(
+        "A likely cause is named only once its rule's accuracy has been measured.",
+      );
+    });
+
     it("gives the first findings' date from the project's own data", async () => {
       const container = await render({
         findings: [],

@@ -69,7 +69,7 @@ function respondRefused() {
   return fetch;
 }
 
-/** The screen links to `/login` and `/traces`, so it is mounted inside a real router. */
+/** The screen links to `/login` and `/`, so it is mounted inside a real router. */
 async function mountVerifyEmail(token: string | undefined): Promise<HTMLElement> {
   const container = document.createElement("div");
   document.body.appendChild(container);
@@ -79,7 +79,7 @@ async function mountVerifyEmail(token: string | undefined): Promise<HTMLElement>
     component: () =>
       createElement(QueryClientProvider, { client }, createElement(VerifyEmailScreen, { token })),
   });
-  const children = ["/login", "/traces"].map((path) =>
+  const children = ["/login", "/"].map((path) =>
     createRoute({ getParentRoute: () => rootRoute, path, component: () => null }),
   );
   const router = createRouter({
@@ -125,7 +125,7 @@ describe("VerifyEmailScreen with a token", () => {
     const container = await mountVerifyEmail(TOKEN);
 
     expect(container.textContent).toContain("Email verified");
-    expect(container.querySelector('a[href="/traces"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/"]')?.textContent).toBe("Go to Findings");
   });
 
   it("shows the API's refusal in the API's own words, without narrowing it", async () => {

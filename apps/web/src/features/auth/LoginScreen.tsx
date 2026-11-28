@@ -21,8 +21,8 @@ import { describeFormProblem } from "./problem-fields";
 import type { LoginNotice, LoginSearch } from "./search";
 import { ACCOUNT_DELETED, PASSWORD_WAS_RESET, SIGNED_OUT_EVERYWHERE } from "./search";
 
-/** Where someone lands when they did not arrive from somewhere specific. */
-const DEFAULT_DESTINATION = "/traces";
+/** Where someone lands when they did not arrive from somewhere specific: the front door. */
+const DEFAULT_DESTINATION = "/";
 
 /**
  * nexovue's own operator has no project, so every customer screen answers "no

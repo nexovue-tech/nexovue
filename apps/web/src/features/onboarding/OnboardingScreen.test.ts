@@ -43,6 +43,7 @@ const ENDPOINT = "https://ingest.example.com";
 
 const BASE: OnboardingViewProps = {
   setup: { apiKey: "nvk_live_abcdefghijklmnopqrstuv", otlpEndpoint: ENDPOINT, projectId: "p-1" },
+  deploymentEndpoint: undefined,
   arrived: undefined,
   failed: false,
   silent: false,
@@ -96,13 +97,22 @@ describe("the three variables", () => {
     expect(clipboard[0]).toContain("OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf");
   });
 
-  it("shows a placeholder rather than an empty value when the handoff is gone", async () => {
+  it("shows a placeholder rather than an empty value when nothing is known", async () => {
     // A bare "OTEL_EXPORTER_OTLP_ENDPOINT=" reads as a complete instruction and is
     // copied as one. A missing value has to look missing.
     const text = await readable({ setup: undefined });
 
     expect(text).toContain("OTEL_EXPORTER_OTLP_ENDPOINT=https://…");
-    expect(text).toContain("OTEL_EXPORTER_OTLP_HEADERS=x-nexovue-key=nvk_live_…");
+    expect(text).toContain("OTEL_EXPORTER_OTLP_HEADERS=x-nexovue-key=<your key>");
+  });
+
+  it("gives the deployment's own endpoint when there was no sign-up handoff (rc.2 quickstart)", async () => {
+    // An owner made by `nexovue quickstart` never signs up, so only the deployment knows
+    // the endpoint. The key was never shown to them: it reads as one to fill in.
+    const text = await readable({ setup: undefined, deploymentEndpoint: "http://localhost:4318" });
+
+    expect(text).toContain("OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318");
+    expect(text).toContain("OTEL_EXPORTER_OTLP_HEADERS=x-nexovue-key=<your key>");
   });
 });
 
