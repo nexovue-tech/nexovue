@@ -44,40 +44,18 @@ echo "kit: $out/$name.tar.gz"
 sed "s/@NEXOVUE_VERSION@/$version/" "$root/deploy/install.sh" > "$out/install.sh"
 echo "install script: $out/install.sh"
 
-# Every image the install can run: each layout and the monitoring profile, at this version.
-settings="$staging/images.env"
-cat > "$settings" <<SETTINGS
-NEXOVUE_VERSION=$version
-POSTGRES_DB=x
-POSTGRES_USER=x
-POSTGRES_PASSWORD=x
-CLICKHOUSE_DB=x
-CLICKHOUSE_USER=x
-CLICKHOUSE_PASSWORD=x
-CLICKHOUSE_READER_PASSWORD=x
-CLICKHOUSE_API_READER_PASSWORD=x
-CLICKHOUSE_ERASER_PASSWORD=x
-CLICKHOUSE_DETECTION_WRITER_PASSWORD=x
-KAFKA_CLUSTER_ID=x
-WORKERS_MASKING_HASH_SECRET=x
-CHECK_SECRET_KEY=x
-CREDENTIAL_ENCRYPTION_KEY=x
-S3_BUCKET=x
-S3_ACCESS_KEY_ID=x
-S3_SECRET_ACCESS_KEY=x
-NEXOVUE_APP_HOST=x
-NEXOVUE_INGEST_HOST=x
-NEXOVUE_TLS_EMAIL=x
-SETTINGS
+# Every image the install can run, at this version, listed once before any bundle: a listing that
+# fails stops here with Compose's own message.
+if [ "$#" -gt 0 ]; then
+    images_list="$("$root/deploy/release/images.sh" "$version" "$kit/compose")"
+fi
 
 for arch in "$@"; do
     bundle="$staging/offline-$arch/$name"
     mkdir -p "$bundle"
     tar -C "$staging" -cf - "$name" | tar -C "$staging/offline-$arch" -xf -
     mkdir -p "$bundle/images"
-    mapfile -t images < <(docker compose --env-file "$settings" \
-        -f "$kit/compose/nexovue.yaml" -f "$kit/compose/nexovue.kafka3.yaml" \
-        --profile monitoring config --images | sort -u)
+    mapfile -t images <<< "$images_list"
     for image in "${images[@]}"; do
         docker pull --quiet --platform "linux/$arch" "$image" >/dev/null
     done
