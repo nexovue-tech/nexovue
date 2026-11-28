@@ -16,10 +16,15 @@ import { SEEDED_USER, TRACE_LIST_COLUMNS } from "./support/stack";
 const NOTHING_ARRIVING =
   "the seeded organisation has no traces in the last hour — start something that exports: `just otel-demo up` for a real shop's traffic, or `just load` for a measured minute of it";
 
-test("a returning user signs in and reaches the traces already arriving", async ({ page }) => {
+test("a returning user signs in at the front door and reaches the traces already arriving", async ({
+  page,
+}) => {
   await signIn(page, SEEDED_USER.email, SEEDED_USER.password);
 
-  await expect(page).toHaveURL(/\/traces$/);
+  // The front door is the Findings feed; Traces is one click on.
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { name: "Findings", level: 1 })).toBeVisible();
+  await page.getByRole("navigation").getByRole("link", { name: "Traces", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Traces", level: 1 })).toBeVisible();
 
   // Scoped to the column header row rather than matched across the page: "Took" is

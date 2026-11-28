@@ -459,7 +459,7 @@ function WhatFindingsWillSay({ detection }: { detection?: DetectionStatus }) {
         <a href={setupDocUrl("deploys")} className={TEXT_LINK}>
           send deploys to get deploy facts
         </a>
-        . Deploy causes can reach "likely" once deploy notifications have run for 7 days.
+        . A likely cause is named only once its rule's accuracy has been measured.
       </p>
       <p>
         <Link to="/findings/sample" className={TEXT_LINK}>

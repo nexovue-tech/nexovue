@@ -49,3 +49,20 @@ export function useFirstTrace(projectId: string | undefined) {
     refetchIntervalInBackground: false,
   });
 }
+
+/**
+ * Where this deployment takes telemetry, read as Settings → Ingest keys reads it (same endpoint
+ * and query key; features do not import each other). The sign-up handoff carries it too, but an
+ * owner made by `nexovue quickstart` never signs up.
+ */
+interface IngestEndpointRead {
+  otlp_endpoint: string;
+}
+
+export function useDeploymentEndpoint() {
+  return useQuery({
+    queryKey: ["system", "ingest"] as const,
+    staleTime: Number.POSITIVE_INFINITY,
+    queryFn: ({ signal }) => apiClient.get<IngestEndpointRead>("system/ingest", { signal }),
+  });
+}

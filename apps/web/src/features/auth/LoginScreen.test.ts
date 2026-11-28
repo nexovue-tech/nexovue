@@ -120,10 +120,10 @@ async function mountLogin() {
     component: () => createElement(QueryClientProvider, { client }, createElement(LoginScreen, {})),
     validateSearch: parseLoginSearch,
   });
-  const tracesRoute = createRoute({
+  const findingsRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: "/traces",
-    component: () => createElement("p", null, "Traces"),
+    path: "/",
+    component: () => createElement("p", null, "Findings"),
   });
   const signupRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -137,7 +137,7 @@ async function mountLogin() {
   });
 
   const router = createRouter({
-    routeTree: rootRoute.addChildren([loginRoute, tracesRoute, signupRoute, forgotRoute]),
+    routeTree: rootRoute.addChildren([loginRoute, findingsRoute, signupRoute, forgotRoute]),
     history: createMemoryHistory({ initialEntries: ["/login"] }),
   });
   await router.load();
@@ -198,13 +198,13 @@ describe("signing in without a second factor", () => {
     expect(container.textContent).toContain("Ask whoever runs nexovue for your organization");
   });
 
-  it("lands inside on the one answer that carries a session", async () => {
+  it("lands on the Findings feed, the front door, on the one answer that carries a session", async () => {
     stubApi();
     const { container, router } = await mountLogin();
 
     await submitCredentials(container);
 
-    expect(router.state.location.pathname).toBe("/traces");
+    expect(router.state.location.pathname).toBe("/");
   });
 });
 
@@ -237,7 +237,7 @@ describe("signing in with a second factor", () => {
     await submitCode(container, "123456");
 
     expect(api.posted).toEqual([LOGIN_PATH, SECOND_FACTOR_PATH]);
-    expect(router.state.location.pathname).toBe("/traces");
+    expect(router.state.location.pathname).toBe("/");
   });
 
   it("passes the API's one refusal through rather than inventing a reason", async () => {

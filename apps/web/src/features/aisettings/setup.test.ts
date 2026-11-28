@@ -41,6 +41,17 @@ describe("the AI setup checklist", () => {
     ]);
   });
 
+  it('gives each step its own button words, not its title lowercased (rc.2 read "Set up ai provider")', () => {
+    expect(setupSteps(NOTHING).map((step) => step.action)).toEqual([
+      "Set up the AI provider",
+      "Connect GitHub",
+      "Set up GitHub for code",
+      "Say where code lives",
+      "Agree to send code",
+      "Allow draft pull requests",
+    ]);
+  });
+
   it("marks nothing done on a new install, and says what each needs", () => {
     const steps = setupSteps(NOTHING);
     expect(steps.every((step) => !step.done)).toBe(true);

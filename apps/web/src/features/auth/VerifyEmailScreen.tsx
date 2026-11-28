@@ -47,8 +47,8 @@ export function VerifyEmailScreen({ token }: { token?: string }) {
         title="Email verified"
         intro="Your address is confirmed. There is nothing else to do here."
       >
-        <Link to="/traces" className="text-brand-text text-sm hover:underline">
-          Go to your traces
+        <Link to="/" className="text-brand-text text-sm hover:underline">
+          Go to Findings
         </Link>
       </AuthScreenLayout>
     );

@@ -146,7 +146,7 @@ const PLACE_WORDS: Record<SetupPlace, string> = {
 };
 
 function StepLink({ step }: { step: SetupStep }) {
-  const words = step.next ? `Set up ${step.title.toLowerCase()}` : PLACE_WORDS[step.where];
+  const words = step.next ? step.action : PLACE_WORDS[step.where];
   const target =
     step.where === "github"
       ? ({ to: "/settings/connections" } as const)
