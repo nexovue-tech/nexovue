@@ -2,7 +2,7 @@
 
 A reliability target says how much of your traffic may fail over a stretch of time. nexovue counts real
 requests against it, shows how much failure is still allowed (the error budget), tells you when it is being
-used up too fast, and keeps a figure for each past month. The page is **Targets** in the sidebar.
+used up too fast, and keeps a figure for each past month. The page is **Reliability targets** in the sidebar.
 
 **Every limit below is the build's value and has not yet been measured on a customer-sized install.** They
 protect the system and are not a reason to upgrade. They may change once they are measured.

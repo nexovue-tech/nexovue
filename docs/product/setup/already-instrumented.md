@@ -88,6 +88,6 @@ values above are what a new project starts with.
 ## Nothing arrives
 
 [troubleshooting.md](troubleshooting.md). The first thing to look at is
-**Settings → API keys**: if your key reads "Never used", nothing has ever
+**Settings → Ingest keys**: if your key reads "Never used", nothing has ever
 authenticated with it, which narrows the problem to the exporter's configuration
 rather than anything past the door.

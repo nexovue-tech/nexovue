@@ -38,7 +38,7 @@ not the origin list.
 
 ## 1. Mint a site key
 
-**Settings → API keys**, the site keys section. You must list at least one
+**Settings → Ingest keys**, the site keys section. You must list at least one
 allowed origin — a key with an empty list refuses every request, because origin
 is the only thing restricting it.
 
@@ -188,7 +188,7 @@ each thing only you can fix. It says it once rather than on every occurrence.
 
 **"that is a SECRET ingest key"** — you pasted the `nvk_live_` key into the page.
 It refuses to start, and the key is now in your page source: revoke it under
-Settings → API keys and mint a new one before doing anything else.
+Settings → Ingest keys and mint a new one before doing anything else.
 
 **"siteKey must be a public site key"** — the value is not `nvp_live_` plus 22
 letters or digits. Usually a truncated copy.
