@@ -16,6 +16,7 @@ to go next.
 | You want page-load, web-vital and JavaScript-error data from a browser | [browser.md](browser.md) |
 | You want to see which code a service spends its CPU and memory in | [Continuous profiling](profiling/continuous-profiling.md) (preview) |
 | You want to *read* your data from a script, CI or an AI assistant | [api.md](api.md) — API tokens, the read surface, the MCP server |
+| You want to know what a finding is, and how one goes from a case to a GitHub issue and a pull request | [findings.md](findings.md) — the Findings list, a finding's page, cases, and what a finding does not do yet |
 | You want releases, and deploys reported from CI | [deploys.md](deploys.md) — a build id in `service.version`, or a signed step in your pipeline |
 | You want plainer wording of a finding's facts from your own AI account or model (optional, off by default) | [ai.md](ai.md) |
 | You want a case's work to follow a GitHub issue (self-hosted) | [trackers/github.md](trackers/github.md) — what crosses, what stays in GitHub, and how to connect |
@@ -56,7 +57,7 @@ begins `nvk_live_` and is 31 characters in total.
 
 The key is shown once, at the moment it is created, and never again. nexovue
 stores a SHA-256 hash of it, so nobody — including nexovue — can read it back.
-If you lose it, revoke that key under **Settings → API keys** and mint another.
+If you lose it, revoke that key under **Settings → Ingest keys** and mint another.
 
 ### The third variable you will probably need
 

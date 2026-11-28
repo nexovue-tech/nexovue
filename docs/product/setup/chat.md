@@ -31,12 +31,12 @@ Before any text is sent, chat masks Bearer and Basic values, passwords in URLs, 
 pairs and, unless an admin turns it off, email addresses. Masking catches some credentials, not
 all: a password typed into a log line's text may not be caught. Names and customer ids stay.
 
-**Read the exact request before you agree.** Settings → AI wording → Chat → *Show what would be
+**Read the exact request before you agree.** Settings → AI, the **Chat** tab → *Show what would be
 sent* shows it, built from your own data where there is some.
 
 ## Turning it on
 
-1. Settings → **AI wording** → **Chat**.
+1. Settings → **AI**, the **Chat** tab.
 2. An owner chooses the data level, reads *Show what would be sent*, and clicks **Agree to send
    this**. Changing the provider's address, key, region or format, or raising the data level,
    needs an owner to agree again.

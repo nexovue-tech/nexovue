@@ -5,7 +5,7 @@ the first one is free.
 
 ## Step 1: has anything ever authenticated with your key?
 
-**Settings → API keys.** Every key shows what its traffic looks like:
+**Settings → Ingest keys.** Every key shows what its traffic looks like:
 
 | What it says | What it means |
 |---|---|
@@ -276,7 +276,7 @@ resumed from a suspend.
 Collect these before asking, because they are what any answer will start from:
 
 - what the `curl` in step 4 returned, headers included
-- what the key's row says in Settings → API keys
+- what the key's row says in Settings → Ingest keys
 - your `OTEL_*` variables as the process actually has them, with the key redacted
 - whether a Collector is in the path, and if so what
   `otelcol_receiver_accepted_spans` and `otelcol_exporter_sent_spans` say

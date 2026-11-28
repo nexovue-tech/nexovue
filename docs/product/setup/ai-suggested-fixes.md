@@ -115,7 +115,7 @@ So, before an owner allows drafts for a repository:
 
 **A public repository.** A draft's branch in a public repository is public too: anyone can see
 that something is broken, and where. So drafts there are refused until an admin allows them, on
-the *Nexovue suggestions App* panel in Connections, after that warning; the admin can withdraw
+the *Nexovue suggestions App* panel under Settings → GitHub, after that warning; the admin can withdraw
 it. Each is recorded in the audit log.
 
 **Your own GitHub account.** Before you open a draft, you link your GitHub account once, so

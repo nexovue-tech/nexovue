@@ -48,6 +48,12 @@ drawing.
 - **First-run review fixes:** "Go to the console now" on the first-span screen, with the one-time
   key warning; "Copy all three"; "Settings → Ingest keys"; the account row's name no longer cut
   (`OnboardingScreen.test.ts`, red first).
+- **Setup guides follow the renames (after merge):**
+  - Settings → AI and its Chat tab (`chat.md`).
+  - Settings → GitHub (`trackers/github.md`, `ai-suggested-fixes.md`).
+  - Settings → Ingest keys (`index.md`, `browser.md`, `already-instrumented.md`, `troubleshooting.md`).
+  - Reliability targets in the sidebar (`reliability-targets.md`).
+  - A new `findings.md`, the guide to using a finding from the list to a pull request.
 
 ## Deviations from the drawing, for the founder
 

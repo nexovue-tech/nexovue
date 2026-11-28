@@ -71,7 +71,7 @@ This link needs a nexovue account. Ask your admin for an invitation.
 
 ## Connect GitHub
 
-1. As an owner or admin, open **Settings → Connections** and choose **Connect GitHub**.
+1. As an owner or admin, open **Settings → GitHub** and choose **Connect GitHub**.
 2. nexovue sends you to GitHub to create a private App for your organization, named
    `nexovue-<your organization>`. Review it and create it on GitHub.
 3. GitHub asks where to install the App. **Choose only the repositories cases should create
