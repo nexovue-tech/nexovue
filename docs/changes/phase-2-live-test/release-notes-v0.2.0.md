@@ -1,16 +1,17 @@
-# nexovue v0.2.0: release notes (draft)
+# nexovue v0.2.0: release notes
 
-> Draft for the founder, written 2026-11-28 from the live test and the features' status. Paste into
-> the GitHub release for `v0.2.0` once the candidate (`v0.2.0-rc.1`) has passed on a server.
+> Written 2026-11-28 from the live test and the features' status; updated 2026-11-29 after the
+> candidates. `v0.2.0-rc.3` passed a clean quickstart install on a laptop; nothing has been tested
+> on a server yet (see *Not tested yet*). Paste into the GitHub release for `v0.2.0`.
 
 ## What is new
 
 **From a problem to its cause, its case and a suggested change.**
 
 - **Finding explanations (F3).** Each finding shows the facts that line up with it, each with its
-  basis: deploys, nexovue's own checks, counts from your telemetry. Optional AI wording puts them
-  in plain sentences, labelled with the model and tied to the facts it rests on. A likely cause
-  is stated only once its accuracy bar is met, which it has not been yet: this version states none.
+  basis: deploys, nexovue's own checks, counts from your telemetry. A likely cause is named only
+  once its rule's accuracy has been measured, which none has yet: this version names none, and
+  the AI wording and general suggestion that rest on a cause wait with it.
 - **Deployment and release tracking (F28).** Send signed deploy events from your pipeline; a
   finding names the deploy before it, honestly worded ("Possibly…, too few to judge how usual
   this is").
@@ -20,8 +21,9 @@
   what was read and is labelled by where it comes from; numbers not found in what was read are
   flagged. Text planted in your telemetry is treated as data.
 - **Suggested fixes (F5).** From the files you confirm, your AI provider writes a change that
-  nexovue checks against fixed rules before you see it. Download it as a patch, or open a draft
-  pull request on GitHub. **Provided as is, without warranty: you review and you merge.**
+  nexovue checks against fixed rules before you see it. Download it as a patch. A draft pull
+  request on GitHub needs a likely cause, so it is built but not offered until one is named.
+  **Provided as is, without warranty: you review and you merge.**
 - **SLO tracking (F19)** and **dashboards (F20).** A burn that turns critical pages on PagerDuty,
   even when it first joined another problem's warning alert.
 
@@ -46,6 +48,11 @@ follow one set of sizes.
 - **Small local models:** chat needs a model that calls tools reliably. With a 7B local model
   (Qwen 2.5 7B) chat refused safely instead of answering, and suggested fixes were rarely correct.
 
+**Since the candidates.** Signing in opens Findings, not Traces. The first-run page shows your
+install's own OTLP address and a `<your key>` placeholder instead of a made-up one. The AI setup
+checklist names each next step as an action (*Set up the AI provider*). The offline bundle now
+lists every image a release can run.
+
 ## Before you upgrade
 
 - Database migrations run on start (up to `0087`). Back up first (`docs/self-hosting/backup.md`).
@@ -57,8 +64,15 @@ follow one set of sizes.
 
 ## Not in this version
 
-Jira (waiting on Atlassian's written answer), GitHub webhooks tested against a public install,
-a hosted service, and any claim that a model is "supported" beyond the evaluation above.
+Jira (waiting on Atlassian's written answer), a named likely cause and what rests on it (AI
+wording, a general suggestion, draft pull requests), a hosted service, and any claim that a model
+is "supported" beyond the evaluation above. An outbound limit for the AI process is planned for
+v0.2.1.
+
+## Not tested yet
+
+These work in development but have not been run on a server: backup and restore, the GitHub and
+deploy webhooks against a public install, and capacity under real load. Report anything you find.
 
 ## Known issues
 
