@@ -4,7 +4,7 @@
 now?"), and Nexovue's chat answers from your own telemetry, findings, runbooks and case notes. It
 shows each read it made as a step you can open, and labels each sentence by where it came from.
 
-Chat has no tool that can write. Nexovue checks each answer and removes model-written links and
+Chat has no tool that can write. nexovue checks each answer and removes model-written links and
 commands; that check can miss things. Log text goes to the AI provider you choose.
 
 Ask is in self-hosted installs only. It is off until an owner agrees to what it sends and turns it
