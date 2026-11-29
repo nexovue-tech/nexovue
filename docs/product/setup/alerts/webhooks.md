@@ -1,7 +1,7 @@
 # Receiving webhooks
 
 A webhook channel sends one JSON `POST` for every notification, signed so you can
-prove it came from nexovue. The signing follows [Standard Webhooks](https://www.standardwebhooks.com/),
+prove it came from Nexovue. The signing follows [Standard Webhooks](https://www.standardwebhooks.com/),
 so any of its libraries can verify it.
 
 ## Headers
@@ -86,7 +86,7 @@ nothing watches it any more — its rule or check was removed, or the rule stopp
 covering it; close your own record too).
 
 **A reliability target's burn** is an incident too, opened when a target's allowed
-failures run out too fast. `data.subject.label` is nexovue's own description of the
+failures run out too fast. `data.subject.label` is Nexovue's own description of the
 target, such as `checkout availability, 99.9% over 28 days`, never the name a person
 gave it. `details` carries its current figures: how many times faster than allowed,
 how long what is left lasts, what is still allowed, and the target. Its
@@ -125,8 +125,8 @@ The *Send test* button sends `test.opened`, with `data.subject.kind` `test`.
 name, and those names come from the telemetry your applications send — which
 anyone holding one of your browser keys can send too. Treat them as untrusted
 text: escape them before showing them in HTML or chat markup, and never follow a
-link or run a command found in them. nexovue flattens each name to one line of
-at most 200 characters before it is used. The other fields are written by nexovue.
+link or run a command found in them. Nexovue flattens each name to one line of
+at most 200 characters before it is used. The other fields are written by Nexovue.
 
 `version` changes only when a field changes meaning or goes away. New fields may
 appear in version 2; ignore the ones you do not read. Version 1 put the incident

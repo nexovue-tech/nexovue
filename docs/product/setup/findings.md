@@ -1,4 +1,4 @@
-# Findings: from a finding to a pull request
+# Findings and cases
 
 A finding is Nexovue telling you that one of your services has moved away from its own normal: it got
 **slower**, started **failing more**, or is **losing traffic**. Nexovue learns each service's normal from your
@@ -6,7 +6,7 @@ telemetry and opens a finding when the readings leave it. A finding can also cov
 services move together.
 
 Everything on this page works with AI off. Findings, their facts, cases and alerts are ordinary code. AI is an
-optional extra that an owner and an admin turn on ([ai.md](ai.md)).
+optional extra that an owner and an admin turn on ([Connecting your AI provider](ai.md)).
 
 **What this version does not do yet:** no finding names a likely cause. See
 [What a finding does not do yet](#what-a-finding-does-not-do-yet).
@@ -54,12 +54,12 @@ A new organization sees a **Get started** box above the list, with a count such 
 ticked from what is already set up, so nothing is asked twice:
 
 1. **Send telemetry**: a service reports to this project.
-2. **Alerts reach you**: a rule sends somewhere you will see it ([alerts/channels.md](alerts/channels.md)).
+2. **Alerts reach you**: a rule sends somewhere you will see it ([Alert channels](alerts/channels.md)).
 3. **Verify your email**: alerts go only to a verified address. **Send a new link** resends it.
-4. **Report deploys**: so a finding can name the deploy before it ([deploys.md](deploys.md)).
+4. **Report deploys**: so a finding can name the deploy before it ([Releases and deploys](deploys.md)).
 5. **Connect GitHub**: turn a finding into an issue, and later a pull request
-   ([trackers/github.md](trackers/github.md)).
-6. **Set up AI (optional)**: plainer words, chat and suggested fixes, with your own AI account ([ai.md](ai.md)).
+   ([GitHub issues for cases](trackers/github.md)).
+6. **Set up AI (optional)**: plainer words, chat and suggested fixes, with your own AI account ([Connecting your AI provider](ai.md)).
 
 You see only the steps your role can do: steps 4 to 6 are an owner's or an admin's, so a member sees three. The box
 goes away when every step you can see is done. **Hide this** hides it in this browser only.
@@ -90,7 +90,7 @@ dimmed. Once the case is resolved, nothing is marked next.
 ### The case
 
 A case is the work on a finding. Its sentence states two things: whether the problem is still measured (*Open
-since 14:02*, *Recovered at 15:10*) and who is working on it (*Nobody has taken this in nexovue*, *You took this at
+since 14:02*, *Recovered at 15:10*) and who is working on it (*Nobody has taken this in Nexovue*, *You took this at
 14:05*).
 
 The buttons depend on where the case is. Owners, admins and members get them; viewers see the case and change
@@ -98,7 +98,7 @@ nothing.
 
 - **Take this** starts the case and makes it yours. On someone else's case it reads **Take over from** *name*.
 - **Create an issue** writes one GitHub issue for the case, after you read exactly what it will say. Its status then
-  follows the case, and the case follows it ([trackers/github.md](trackers/github.md)).
+  follows the case, and the case follows it ([GitHub issues for cases](trackers/github.md)).
 - **Resolve** says the work is done. It asks first if the problem is still measured, or if a GitHub issue is
   linked: then you choose **Resolve and close the issue** or **Resolve here, leave the issue open**.
 - **Reopen** brings a resolved case back. **Reopen that case** reopens the service's earlier case, when it ended by
@@ -130,18 +130,18 @@ it rests on:
 
 | Label | Means |
 |---|---|
-| *Signed deploy record* | a deploy notification your pipeline signed ([deploys.md](deploys.md)) |
+| *Signed deploy record* | a deploy notification your pipeline signed ([Releases and deploys](deploys.md)) |
 | *Version seen in telemetry* | a version your telemetry reported |
 | *Counted from telemetry* | numbers Nexovue counted from your spans, logs or metrics |
 | *Read from telemetry text* | read from text such as an error message |
-| *nexovue's own check* | a synthetic check Nexovue ran |
+| *Nexovue's own check* | a synthetic check Nexovue ran |
 
 The first five show; **Show all N facts** shows the rest. Each fact links to where you can see it for yourself, and
 **Look next** lists the screens worth opening, already set to the finding's time. A missing fact you can fix is named,
 for example **Send deploy notifications**.
 
 Owners, admins and members can **Read the facts again**, and answer **Was this useful?**. With AI wording on, *In
-plainer words* puts the same facts into sentences, each citing its fact by number ([ai.md](ai.md)).
+plainer words* puts the same facts into sentences, each citing its fact by number ([Connecting your AI provider](ai.md)).
 
 Below the facts: **What moved** (each signal against its normal), **Readings** (charts with the normal band, kept
 for 35 days; after that the stored values still read), **Services affected** for a project finding, and **Linked
@@ -160,7 +160,7 @@ repository whose code an owner agreed to send. Where it is not possible, the ste
    own branch, and only after a person confirms. The page then follows it: open, merged, or closed.
 
 Viewers do not see the code. The full rules, what is sent and what is kept are in
-[ai-suggested-fixes.md](ai-suggested-fixes.md).
+[Suggested fixes from AI](ai-suggested-fixes.md).
 
 ### History and notes
 

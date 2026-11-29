@@ -80,13 +80,13 @@ and reach only the documented read API.**
 | `GET /slos/{slo_id}/exclusions` | The time people left out of one reliability target, with each reason and when it was removed, without who entered or removed it |
 | `GET /slos/months` | One month across a project's reliability targets, last month by default: how many were met, missed and not judged, with a row per target, including targets deleted after the month ended |
 | `GET /slos/months.csv` | The same months as a CSV file, up to 13 complete months, each row with its fixed label |
-| `GET /projects/{project_id}/detection/status` | Whether detection is running, how many services are learning or judged, when judging starts, and the open findings. The state is `data_delayed` while nexovue's pipeline holds back the minutes detection judges, such as one partition 3 minutes behind; `services_delayed` counts the services waiting. A project judges at most `judged_service_limit` services (500), its busiest; past that the state is `too_many_services` and `services_too_many` counts the rest |
+| `GET /projects/{project_id}/detection/status` | Whether detection is running, how many services are learning or judged, when judging starts, and the open findings. The state is `data_delayed` while Nexovue's pipeline holds back the minutes detection judges, such as one partition 3 minutes behind; `services_delayed` counts the services waiting. A project judges at most `judged_service_limit` services (500), its busiest; past that the state is `too_many_services` and `services_too_many` counts the rest |
 | `GET /projects/{project_id}/detection` | The project's detection sensitivity and the time zone its normal is read in |
 | `GET /checks` | Synthetic checks and their confirmed state |
 | `GET /checks/{check_id}` | One check |
 | `GET /synthetics/checks` | Check results in a window |
 | `GET /synthetics/checks/{check_id}/runs` | One check's recent runs |
-| `GET /deploys` | Recent deploys, newest first: id, service, version, state, commit, the sender's time and ours, and none of the sender's own text. Sending them is a signed step in your pipeline, not a token: see [deploys.md](deploys.md) |
+| `GET /deploys` | Recent deploys, newest first: id, service, version, state, commit, the sender's time and ours, and none of the sender's own text. Sending them is a signed step in your pipeline, not a token: see [Releases and deploys](deploys.md) |
 | `GET /releases` | A project's releases with a period in the time window, newest first: each version of each service, when its period started, whether it was seen in traffic, reported by your CI, or both, and whether it is serving, replaced or idle. Filter by `service` and `version`; page with `cursor` |
 | `GET /releases/{release_id}` | One release: when it was first and last seen and reported, each period it served, with the version it replaced, whether it came back and the findings on its service that started while it served, and each deploy your CI reported, with its state, commit and when it arrived |
 | `GET /releases/markers` | The releases to mark on a chart of the window, newest first, up to 500 (`truncated` says when more fell in it): each deploy your CI reported, with its state, and each version first seen in traffic. Filter by `service` |
@@ -372,7 +372,7 @@ used*, so the token list in the console shows you when an assistant last read.
 
 ### What these labels cannot do
 
-The assistant on the other end of this protocol is **yours, not ours**. nexovue
+The assistant on the other end of this protocol is **yours, not ours**. Nexovue
 labels what is untrusted and keeps every tool read-only, but it cannot control
 what your AI tool does with the text it reads: whether it follows an
 instruction planted in a log line is decided by that tool and its model, on

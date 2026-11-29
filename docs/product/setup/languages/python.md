@@ -60,7 +60,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 
 `service.version` comes from your build — the image tag or commit your deploy already
 knows, put into the variable where you deploy, never a fixed value such as `latest`. It is
-how releases appear in nexovue with no other setup; [deploys.md](../deploys.md) shows it
+how releases appear in Nexovue with no other setup; [Releases and deploys](../deploys.md) shows it
 for Kubernetes, Docker and systemd.
 
 ### 4. Start through the launcher
@@ -120,7 +120,7 @@ def settle(order):
 ```
 
 The context manager ends the span for you, including on the exception path. A
-span marked with an error status is one nexovue keeps whatever the sampling rate
+span marked with an error status is one Nexovue keeps whatever the sampling rate
 says.
 
 ## Logs
@@ -134,7 +134,7 @@ OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true
 ```
 
 The trace id is what makes the logs worth sending: it is what lets a slow trace
-in nexovue show you the log lines that particular request wrote.
+in Nexovue show you the log lines that particular request wrote.
 
 ## Common mistakes
 
@@ -147,4 +147,4 @@ is run in. In a virtualenv, run it inside the virtualenv; in a container, run it
 in the build stage that installed the dependencies.
 
 **AWS Lambda.** The forking problem does not apply, but the freeze-between-
-invocations problem does. See [aws-lambda.md](../platforms/aws-lambda.md).
+invocations problem does. See [AWS Lambda](../platforms/aws-lambda.md).

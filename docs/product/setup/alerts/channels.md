@@ -21,11 +21,11 @@ address only — verify yours from the link in your sign-up email.
 | Microsoft Teams | The Workflows webhook URL | In the channel, add the Workflows template *Post to a channel when a webhook request is received*, copy its URL |
 | Discord | The webhook URL | **Server settings → Integrations → Webhooks → New webhook → Copy webhook URL** |
 | PagerDuty | The integration key, and your region (US or EU) | On a service: **Integrations → Add integration → Events API V2**, copy the Integration Key |
-| Webhook | Your endpoint's `https://` URL | See [Receiving webhooks](webhooks.md). nexovue generates the signing secret and shows it once |
+| Webhook | Your endpoint's `https://` URL | See [Receiving webhooks](webhooks.md). Nexovue generates the signing secret and shows it once |
 | Email | One or more addresses | — |
 
 A webhook URL for Slack, Teams or Discord *is* a password: anyone holding it can
-post to your channel. nexovue stores it encrypted, shows only its host, and never
+post to your channel. Nexovue stores it encrypted, shows only its host, and never
 returns it. To change it, paste a new one.
 
 ## Before you rely on it: send a test
@@ -38,7 +38,7 @@ it is triggered, so nobody stays paged.
 ## What a message says
 
 The rule's name, how bad it is, what happened, why, when it started, how long it
-lasted once it is over, and one link to the incident's page in nexovue. That page
+lasted once it is over, and one link to the incident's page in Nexovue. That page
 says what happened and who was told, and links on to the evidence — the check and
 its runs, the service, or the error — for as long as it exists: a message about a
 check you have since deleted still opens the incident. Never a request or response
@@ -48,13 +48,13 @@ body, a header, a secret, or a stack trace: those stay behind the link.
 
 When a finding was sent to a channel people read (email, the owners, Slack, Teams,
 Discord), that channel may get one more message about it, about five minutes later:
-when nexovue's rules find a **signed deploy** of the service shortly before the finding
+when Nexovue's rules find a **signed deploy** of the service shortly before the finding
 started, and deploys at that hour are rare for that service. It says which deploy, how
 long before, and how many deploys the service had in the last 7 days, and points to the
 finding's page for the current reading. It is written from facts by fixed rules, never
 by AI.
 
-**Not yet switched on.** Until nexovue has measured how often these rules are right, no likely cause is named and no follow-up is sent; the facts, their base rates and *Look next* still show.
+**Not yet switched on.** Until Nexovue has measured how often these rules are right, no likely cause is named and no follow-up is sent; the facts, their base rates and *Look next* still show.
 
 - **At most one per finding per channel**, and at most five a channel in 10 minutes;
   the fifth says more findings have a likely place to look, on the findings feed.

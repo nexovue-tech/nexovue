@@ -2,7 +2,7 @@
 
 ## Upgrade
 
-The newest release, in one step — the same `install.sh` as a first install, which sees nexovue is
+The newest release, in one step — the same `install.sh` as a first install, which sees Nexovue is
 already there:
 
 ```bash
@@ -28,7 +28,7 @@ In order, it:
 4. switches to the new version, which prepares the databases first and then starts every service;
 5. waits until every service is healthy.
 
-nexovue is unavailable from step 4 until step 5 finishes, usually a minute or two. Telemetry sent in
+Nexovue is unavailable from step 4 until step 5 finishes, usually a minute or two. Telemetry sent in
 that window is refused with a retryable error, and OpenTelemetry exporters send it again.
 
 Read the release notes before upgrading: they say when an upgrade changes the database schema and how

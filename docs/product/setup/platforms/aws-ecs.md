@@ -89,7 +89,7 @@ deploy.
 **Run a Collector sidecar.** The container holding the credential is then the
 Collector, your application container gets `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318`
 and no key at all, and the same task definition works unchanged if you ever
-change destinations. See [collector.md](../collector.md).
+change destinations. See [Using an OpenTelemetry Collector](../collector.md).
 
 ## Fargate
 

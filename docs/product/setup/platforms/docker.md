@@ -76,18 +76,18 @@ COPY opentelemetry-javaagent.jar /opt/opentelemetry-javaagent.jar
 ENTRYPOINT ["java", "-javaagent:/opt/opentelemetry-javaagent.jar", "-jar", "/app.jar"]
 ```
 
-Go needs no agent — the setup is compiled in. See [go.md](../languages/go.md).
+Go needs no agent — the setup is compiled in. See [Go](../languages/go.md).
 
-## Pointing a container at a local nexovue
+## Pointing a container at a local Nexovue
 
-If you are running nexovue locally and the service is in a container,
+If you are running Nexovue locally and the service is in a container,
 `localhost` inside that container is the container, not your machine. The
 receiver is not there and the connection is refused.
 
 On Docker Desktop, the host is reachable as `host.docker.internal`:
 
 ```bash
-docker run -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:14318 ...
+docker run -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:4318 ...
 ```
 
 On plain Linux Docker that name is not defined by default, and you have to add
@@ -95,7 +95,7 @@ it:
 
 ```bash
 docker run --add-host host.docker.internal:host-gateway \
-  -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:14318 ...
+  -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:4318 ...
 ```
 
 This is the single most common reason a containerised service sends nothing to a
@@ -113,5 +113,5 @@ docker exec -it <container> sh -c \
 
 `405` means you reached the receiver — the path exists and takes POST only,
 which is exactly right. Anything else, and the problem is the network or the
-endpoint rather than your instrumentation. [troubleshooting.md](../troubleshooting.md)
+endpoint rather than your instrumentation. [Nothing has arrived](../troubleshooting.md)
 covers the rest.

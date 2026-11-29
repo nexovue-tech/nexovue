@@ -1,6 +1,6 @@
-# Running nexovue with Docker and Compose
+# Running Nexovue with Docker and Compose
 
-nexovue ships as two public Docker images, and a set of Compose files that run them with the databases
+Nexovue ships as two public Docker images, and a set of Compose files that run them with the databases
 they need. You need no account to pull them.
 
 | Image | What it runs |
@@ -20,7 +20,7 @@ Pin a version rather than using `latest`, so that nothing changes until you choo
 
 ## Why `docker run` alone is not enough
 
-One image does nothing by itself. A running nexovue is 11 containers: the services from these two images,
+One image does nothing by itself. A running Nexovue is 11 containers: the services from these two images,
 plus Kafka, ClickHouse, Postgres, SeaweedFS and a Caddy proxy. Compose starts them in the right order,
 and a setup step prepares the databases before any service starts.
 
@@ -40,7 +40,7 @@ The command generates every password and key, starts everything, and prints wher
 - The console: **http://localhost:8080**
 - Telemetry from your applications: **http://localhost:4318** (OTLP over HTTP)
 
-The quickstart is for trying nexovue, not for production: it has no TLS and no backups, and nothing can
+The quickstart is for trying Nexovue, not for production: it has no TLS and no backups, and nothing can
 reach it from another machine. To run it for real, follow [the install guide](install.md), which adds
 certificates, backups and upgrades.
 
@@ -85,6 +85,6 @@ NEXOVUE_EXTRA_COMPOSE=/opt/nexovue/my-changes.yaml
 
 ## Your application in Docker
 
-To send telemetry from your own containers to nexovue, see
+To send telemetry from your own containers to Nexovue, see
 [Docker](../product/setup/platforms/docker.md) and
 [Docker Compose](../product/setup/platforms/docker-compose.md).

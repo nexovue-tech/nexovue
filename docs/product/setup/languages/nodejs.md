@@ -60,16 +60,16 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 
 `service.version` comes from your build — the image tag or commit your deploy already
 knows, put into the variable where you deploy, never a fixed value such as `latest`. It is
-how releases appear in nexovue with no other setup; [deploys.md](../deploys.md) shows it
+how releases appear in Nexovue with no other setup; [Releases and deploys](../deploys.md) shows it
 for Kubernetes, Docker and systemd.
 
-`OTEL_SERVICE_NAME` is the name you will look for in nexovue. Without it every
+`OTEL_SERVICE_NAME` is the name you will look for in Nexovue. Without it every
 unnamed service in your estate shares one row called `(unknown)`.
 
 ### 4. Restart and look
 
 The onboarding screen waits for your first span and says so when it arrives. If
-it does not, [troubleshooting.md](../troubleshooting.md).
+it does not, [Nothing has arrived](../troubleshooting.md).
 
 ## ESM
 
@@ -84,7 +84,7 @@ node --import '@opentelemetry/auto-instrumentations-node/register' app.mjs
 `--experimental-loader`, and instrumentation coverage for ESM has historically
 been narrower than for CommonJS. If spans for a particular library do not appear
 under ESM and do under CommonJS, that is the reason rather than anything at the
-nexovue end.
+Nexovue end.
 
 ## Your own spans
 
@@ -115,7 +115,7 @@ export async function settle(order) {
 
 Two things to keep in mind. `span.end()` in a `finally` block, because a span
 that is never ended is never exported and the trace it belongs to waits for it.
-And a span marked with an error status is one nexovue keeps whatever the
+And a span marked with an error status is one Nexovue keeps whatever the
 sampling rate says, which is the point of marking it.
 
 ## Logs

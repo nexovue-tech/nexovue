@@ -56,9 +56,9 @@ EnvironmentFile=/etc/nexovue/version.env
 ```
 
 `service.version` comes from the build, so each deploy reports its own release: a fixed
-value such as `latest` reads as one release that never ends ([deploys.md](../deploys.md)).
+value such as `latest` reads as one release that never ends ([Releases and deploys](../deploys.md)).
 `deployment.environment.name` says which environment this host serves, and every span
-carries it. Keep one nexovue project per environment, each with its own key, so one
+carries it. Keep one Nexovue project per environment, each with its own key, so one
 environment's releases are never compared with another's traffic.
 
 On EC2, the language SDKs mostly do not read instance metadata on their own. If
@@ -142,7 +142,7 @@ The `${env:NEXOVUE_KEY}` reference means the key lives in the Collector's own
 systemd `EnvironmentFile` rather than in the YAML, which is likely to be in
 version control.
 
-[collector.md](../collector.md) has the rest.
+[Using an OpenTelemetry Collector](../collector.md) has the rest.
 
 ## Checking reachability from the host
 
@@ -152,5 +152,5 @@ curl -sS -o /dev/null -w "%{http_code}\n" -X GET https://ingest.nexovue.com/v1/t
 
 `405` means you reached the receiver: the path exists and accepts POST only. A
 timeout or a DNS failure is a network or security-group problem, and neither has
-anything to do with your instrumentation. [troubleshooting.md](../troubleshooting.md)
+anything to do with your instrumentation. [Nothing has arrived](../troubleshooting.md)
 covers the rest.

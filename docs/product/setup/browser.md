@@ -23,7 +23,7 @@ nvp_live_xxxxxxxxxxxxxxxxxxxxxx
 
 One letter apart from the secret kind, and the letter is the difference: `nvk`
 is the secret server key, `nvp` is the public page key. A site key is meant to be
-in your page source. It is not a secret, and nexovue stores it in the clear
+in your page source. It is not a secret, and Nexovue stores it in the clear
 rather than hashed, because there is nothing to hide.
 
 What restricts it is the **origin**, not the key. Your browser stamps every
@@ -110,7 +110,7 @@ nobody records.
 |---|---|---|
 | `siteKey` | required | The `nvp_live_` key |
 | `endpoint` | required | The receiver origin, absolute `http` or `https` |
-| `serviceName` | the page's hostname | What the property is called in nexovue |
+| `serviceName` | the page's hostname | What the property is called in Nexovue |
 | `serviceVersion` | none | Joins the telemetry and its source maps to a build. Set it from your build id. A browser never makes a release on its own: releases come from your servers' traffic and your CI |
 | `route` | none | The route template this page belongs to, such as `/products/{id}` |
 | `captureQueryAndFragment` | `false` | Lets the query string and fragment leave the page |

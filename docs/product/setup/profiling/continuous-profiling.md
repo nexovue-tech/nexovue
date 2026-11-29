@@ -1,10 +1,10 @@
 # Continuous profiling
 
 > **Preview.** Profiles rest on OpenTelemetry's profiles signal, which is still in
-> development upstream. The format can change between Collector releases; nexovue
+> development upstream. The format can change between Collector releases; Nexovue
 > follows it, and this page names the Collector version it was tested with.
 
-A profile says which code a service spends its time and memory in. nexovue shows it
+A profile says which code a service spends its time and memory in. Nexovue shows it
 as a flame graph on the **Profiles** screen, beside your traces and metrics. Nothing
 changes in your code: profiles come from an OpenTelemetry Collector.
 

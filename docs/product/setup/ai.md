@@ -1,15 +1,21 @@
-# AI wording on a finding
+# Connecting your AI provider
 
 Every finding page lists the facts that line up with it: a deploy just before, a slower call to another
 service, a new error, a failed check. Nexovue works those out with ordinary code, and they are there
 whether or not you ever turn AI on.
 
-AI wording is one optional extra on top. It puts those same facts into plainer sentences, each linked to the
-fact it rests on, labelled with the model that wrote it. **It is off until an owner and an admin turn it on,
-and it never decides what the likely cause is.** Code does that, from the facts.
+Your own AI provider can add three things on top, each optional and **off until an owner and an admin turn it
+on**: plainer wording of a finding's facts, [chat](chat.md), and [suggested fixes](ai-suggested-fixes.md). This
+page sets up the connection they share, and says what the wording sends. AI never decides what the likely
+cause is; code does that, from the facts.
 
-This page is for whoever sets it up. Nothing here applies on nexovue's hosted service, which does not offer AI
-wording yet.
+**In 0.2.0 the wording is held.** It puts the facts into plainer sentences, each linked to the fact it rests
+on and labelled with the model that wrote it, but it waits until a likely cause's accuracy has been measured
+(see [what a finding does not do yet](findings.md#what-a-finding-does-not-do-yet)). Chat and suggested fixes
+use the connection now.
+
+This page is for whoever sets it up. Nothing here applies on Nexovue's hosted service, which does not offer AI
+yet.
 
 ## What is sent
 
@@ -61,7 +67,7 @@ any past run, and says whether it can still be rebuilt byte for byte.
 Nexovue counts only its own use of your key, and stops there: the limit does not see what else uses the key.
 Warning findings stop at 80% of the month's limit; critical findings may use all of it. A finding may be
 worded three times in 24 hours, automatic runs included, and a person who asks again is told when the next is
-allowed. The suggested limit is a guess until nexovue measures a real run.
+allowed. The suggested limit is a guess until Nexovue measures a real run.
 
 ## A model on your own network (Ollama and others)
 
@@ -76,7 +82,7 @@ AI_PRIVATE_ENDPOINTS=192.168.1.20:11434
   range stops the container starting, and the error names it.
 - **Loopback is never reachable from a container.** `localhost` and `127.0.0.1` are refused. Bind the model
   server to the machine's private address instead, and list that address. (Ollama reads its bind address from
-  `OLLAMA_HOST`; **nexovue has not checked that against Ollama's current documentation**, so read it there.)
+  `OLLAMA_HOST`; **Nexovue has not checked that against Ollama's current documentation**, so read it there.)
 - **Plain `http` is allowed only to such a listed private address,** written as the address. Every other
   provider must be `https`.
 - The address is checked again when the connection is made, and a redirect is never followed.
@@ -85,7 +91,7 @@ AI_PRIVATE_ENDPOINTS=192.168.1.20:11434
 
 By design it can reach the database and, for chat, the API. It cannot reach the telemetry store, the message
 broker or the object store. **It is not an outbound firewall.** Docker lets a container open connections to
-the internet and to the machine it runs on, and nexovue's own checks stop the code nexovue wrote from going
+the internet and to the machine it runs on, and Nexovue's own checks stop the code Nexovue wrote from going
 anywhere but your provider, not a process that someone has broken into.
 
 On a cloud server, add a rule on the host that stops containers reaching the cloud's metadata address,
@@ -104,13 +110,13 @@ right now") and the monitor opens a ticket.
 ## Which providers
 
 **None is offered yet.** Nexovue speaks three formats (OpenAI-style, Claude's Messages API, Amazon Bedrock
-Converse), and a format appears on `/settings/ai` only after nexovue has completed one real call through it
+Converse), and a format appears on `/settings/ai` only after Nexovue has completed one real call through it
 and recorded the date. That has not happened for any of them. A connection may be used once its test passes, and
-is called *supported* only after nexovue's own fault and injection tests, which have not run on any model.
+is called *supported* only after Nexovue's own fault and injection tests, which have not run on any model.
 Nexovue has not tested what a model on your own network will write, either.
 
 ## What to expect
 
-Until nexovue has measured how often its rules name the right place to look, no finding states a likely
+Until Nexovue has measured how often its rules name the right place to look, no finding states a likely
 cause, and AI wording does not run. The page shows the facts and the links beside them, and says that no
 likely cause is stated yet. That is deliberate, not a fault.

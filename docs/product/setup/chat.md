@@ -1,10 +1,10 @@
 # Ask: chat about your telemetry
 
 **Ask** is a panel beside every console screen. A person types a question ("What is failing right
-now?"), and nexovue's chat answers from your own telemetry, findings, runbooks and case notes. It
+now?"), and Nexovue's chat answers from your own telemetry, findings, runbooks and case notes. It
 shows each read it made as a step you can open, and labels each sentence by where it came from.
 
-Chat has no tool that can write. nexovue checks each answer and removes model-written links and
+Chat has no tool that can write. Nexovue checks each answer and removes model-written links and
 commands; that check can miss things. Log text goes to the AI provider you choose.
 
 Ask is in self-hosted installs only. It is off until an owner agrees to what it sends and turns it
@@ -13,7 +13,7 @@ on.
 ## Before you start
 
 - **An AI connection.** Chat uses the connection set up for finding wording: your own provider
-  account, or a model on your own network. Set it up first: [ai.md](ai.md).
+  account, or a model on your own network. Set it up first: [Connecting your AI provider](ai.md).
 - **The AI container running.** `scheduler-insight` answers questions. An install started with
   `SCHEDULER_INSIGHT_REPLICAS=0` shows no Ask button.
 
@@ -54,7 +54,7 @@ quote. Members and above add, upload (Markdown) and edit them; a runbook is at m
 project holds at most 200.
 
 - **No sync.** A runbook is a copy. Nothing is read from a wiki or a repository, and a change
-  there does not reach nexovue: edit it here.
+  there does not reach Nexovue: edit it here.
 - **Do not paste secrets.** With chat on, a runbook's text may be sent to your provider. Text
   that looks like a credential needs a second click to save.
 - Chat quotes a runbook as your team's words, with its age, and never as a fact it read.
@@ -63,7 +63,7 @@ project holds at most 200.
 
 Chat runs with a model on your own network, as finding wording does: list its address and port in
 `AI_PRIVATE_ENDPOINTS`, and bind the model server to that private address, not to loopback
-([ai.md](ai.md)).
+([Connecting your AI provider](ai.md)).
 
 **Ollama: set the context length.** Ollama's default context depends on the machine's GPU memory,
 as little as 4K tokens, and its OpenAI-style endpoint cannot change it per request. Chat's tools
@@ -82,12 +82,12 @@ its results, once its run is recorded.
 
 ## Who can read a conversation
 
-A conversation belongs to the person who asked. Admins and nexovue's support staff do not read it
+A conversation belongs to the person who asked. Admins and Nexovue's support staff do not read it
 in the console. **An operator with access to your install's database can.** Conversations expire
 with your project's retention, as findings do. Your provider keeps what it was sent under its own
-terms, which nexovue cannot reach: read them.
+terms, which Nexovue cannot reach: read them.
 
 ## The MCP server is separate
 
-Chat's switch does not affect the MCP server ([api.md](api.md)). Your own AI tools reach that with
+Chat's switch does not affect the MCP server ([Reading your data: the API and the MCP server](api.md)). Your own AI tools reach that with
 API tokens your team made, and read only what those tokens may.
