@@ -34,6 +34,6 @@ describe("arranging the published pages", () => {
   });
 
   it("takes each page title from its own heading", () => {
-    expect(docBySlug(INDEX_SLUG)?.title).toBe("Sending data to nexovue");
+    expect(docBySlug(INDEX_SLUG)?.title).toBe("Sending data to Nexovue");
   });
 });

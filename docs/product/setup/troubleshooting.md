@@ -16,7 +16,7 @@ the first one is free.
 
 This one reading splits the whole problem.
 
-**"Never used"** means no request has ever reached nexovue carrying a valid key.
+**"Never used"** means no request has ever reached Nexovue carrying a valid key.
 Nothing downstream — sampling, storage, the console — can be the problem, because
 nothing got in. Go to step 2.
 
@@ -51,7 +51,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" -X GET https://ingest.nexovue.com/v1/t
 resolves, the network allows the connection, TLS completes, and the path is one
 the receiver serves.
 
-## Step 3: the network between you and nexovue
+## Step 3: the network between you and Nexovue
 
 The connection is outbound HTTPS on 443. It fails for exactly the reasons any
 other outbound HTTPS call fails, and all of them look the same from inside your
@@ -80,7 +80,7 @@ answers NXDOMAIN. The `curl` in step 2 catches this one immediately.
 
 This is the test that separates your instrumentation from everything else. If
 this works and your service does not, the problem is in your service's
-configuration, and nothing about nexovue is involved.
+configuration, and nothing about Nexovue is involved.
 
 ```bash
 NEXOVUE_ENDPOINT=https://ingest.nexovue.com
@@ -117,7 +117,7 @@ response body is OTLP's way of saying every item was accepted.
 
 Two details in that request are deliberate.
 
-`"status": {"code": 2}` marks the span as errored. nexovue keeps every errored
+`"status": {"code": 2}` marks the span as errored. Nexovue keeps every errored
 trace regardless of sampling, so this one is guaranteed to be in storage rather
 than merely accepted. Without it, a fast healthy trace from a project that has
 already sent its first hundred has a nine-in-ten chance of being sampled out —
@@ -138,7 +138,7 @@ Every failure body is a `google.rpc.Status` — OTLP's own error shape — with 
 | Status | Message | What to do |
 |---|---|---|
 | `401` | `invalid or missing x-nexovue-key credential` | Step 5 |
-| `403` | `this ingest key cannot be used from a browser; a public site key is what a web page sends` | A secret key was sent from a web page. Use a site key — [browser.md](browser.md) |
+| `403` | `this ingest key cannot be used from a browser; a public site key is what a web page sends` | A secret key was sent from a web page. Use a site key — [Browser monitoring](browser.md) |
 | `403` | `this ingest key is not allowed from this origin` | Browser door. Add the origin to the site key |
 | `403` | `public ingest key presented without a browser Origin` | Browser door. A site key was used by something that is not a browser |
 | `400` | `request is not a valid ExportTraceServiceRequest` | The body is not an OTLP trace export |
@@ -213,7 +213,7 @@ Use one form or the other, not both.
 
 ### `service.name` is not set
 
-nexovue groups everything by `service.name` — the service list, the service map,
+Nexovue groups everything by `service.name` — the service list, the service map,
 the per-service charts and your usage. A resource that does not carry one is
 grouped as **`(unknown)`**, and every unnamed service you run lands in that one
 row together.
@@ -226,7 +226,7 @@ built with `resource.WithFromEnv()` — without it the variable is read by nobod
 
 ### Sampling
 
-nexovue samples for storage, after a trace is complete:
+Nexovue samples for storage, after a trace is complete:
 
 - every trace containing an error is kept
 - every trace slower than 2 seconds is kept
@@ -244,16 +244,16 @@ traces are not kept.
 
 **Unless you sample upstream.** If your SDK has a head sampler, or your Collector
 has a `tail_sampling` or `probabilistic_sampler` processor, you are discarding
-traces before nexovue counts them — and then every rate in the console is wrong
+traces before Nexovue counts them — and then every rate in the console is wrong
 by exactly your sampling factor, with nothing anywhere to say so. Turn off
-upstream sampling and let nexovue decide. See [collector.md](collector.md).
+upstream sampling and let Nexovue decide. See [Using an OpenTelemetry Collector](collector.md).
 
 ### The clock
 
-If your data appears in nexovue at the wrong time — bunched at "now" rather than
+If your data appears in Nexovue at the wrong time — bunched at "now" rather than
 spread across the period it actually covers — the sending host's clock is wrong.
 
-nexovue trusts a timestamp that is within **one minute in the future** and
+Nexovue trusts a timestamp that is within **one minute in the future** and
 within **seven days in the past** of when the export arrived. Outside that, the
 data is attributed to the moment it was received instead.
 
@@ -282,7 +282,7 @@ Collect these before asking, because they are what any answer will start from:
   `otelcol_receiver_accepted_spans` and `otelcol_exporter_sent_spans` say
 
 The last one is the fastest split when a Collector is involved: received going up
-and sent staying flat is a nexovue-side or network problem; both flat means your
+and sent staying flat is a Nexovue-side or network problem; both flat means your
 services are not reaching the Collector, and nothing past it matters yet.
 
 ## Failures that do not look like failures
@@ -291,9 +291,9 @@ Four things that produce silence rather than an error, worth knowing so you
 recognise them:
 
 **A container pointed at `localhost`.** Inside a container, `localhost` is the
-container. An exporter aimed at `http://localhost:4318` when nexovue is on the
+container. An exporter aimed at `http://localhost:4318` when Nexovue is on the
 host connects to nothing and reports nothing useful. See
-[platforms/docker.md](platforms/docker.md).
+[Docker](platforms/docker.md).
 
 **A process that exits before flushing.** An SDK holds spans for a few seconds
 before sending. A CLI, a job, or a service killed on SIGTERM without shutting the
@@ -302,17 +302,17 @@ from a long-running service and none from a cron job.
 
 **A forking web server.** Gunicorn and uWSGI initialise in the parent and fork
 workers; the exporter's background thread does not survive the fork. See
-[languages/python.md](languages/python.md).
+[Python](languages/python.md).
 
 **gRPC against the HTTP endpoint.** An exporter configured for OTLP/gRPC,
 pointed at the HTTP endpoint, fails in a way that names neither the protocol nor
-the port. Set `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. nexovue does not
+the port. Set `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. Nexovue does not
 publish a gRPC port on the hosted endpoint today.
 
 ## Deploys from CI do not appear
 
 The step never fails your pipeline, so a refused deploy shows as a warning line in its
-output rather than a red build. Read that line first; [deploys.md](deploys.md) has the
+output rather than a red build. Read that line first; [Releases and deploys](deploys.md) has the
 recipes.
 
 **HTTP 401.** The signature did not match a live secret of this project: the secret in

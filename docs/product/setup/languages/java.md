@@ -68,7 +68,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 
 `service.version` comes from your build — the image tag or commit your deploy already
 knows, put into the variable where you deploy, never a fixed value such as `latest`. It is
-how releases appear in nexovue with no other setup; [deploys.md](../deploys.md) shows it
+how releases appear in Nexovue with no other setup; [Releases and deploys](../deploys.md) shows it
 for Kubernetes, Docker and systemd.
 
 ### 4. Restart and look
@@ -99,7 +99,7 @@ and class-loading metrics without any work from you, and those are the readings
 that explain a slow service when the traces do not.
 
 The logs exporter picks up Logback and Log4j output and attaches the current
-trace id, which is what lets a trace in nexovue show the log lines that request
+trace id, which is what lets a trace in Nexovue show the log lines that request
 wrote.
 
 ## Your own spans
@@ -128,7 +128,7 @@ public Receipt settle(@SpanAttribute("order.id") String orderId) {
 ```
 
 The agent turns that into a span, ends it when the method returns, and records
-the exception and error status if it throws. An errored trace is one nexovue
+the exception and error status if it throws. An errored trace is one Nexovue
 keeps whatever the sampling rate says.
 
 ## Spring Boot without the agent

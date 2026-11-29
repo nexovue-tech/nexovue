@@ -2,13 +2,13 @@
 
 ## What is backed up
 
-`nexovue backup` takes one snapshot of everything nexovue keeps:
+`nexovue backup` takes one snapshot of everything Nexovue keeps:
 
 | | |
 |---|---|
 | `postgres.dump` | accounts, organizations, projects, settings, alerts, checks |
 | `clickhouse.zip` | the telemetry: traces, logs, metrics, profiles |
-| `bucket.tar` | uploaded source maps and check files, when nexovue's bundled object store holds them |
+| `bucket.tar` | uploaded source maps and check files, when Nexovue's bundled object store holds them |
 | `manifest.txt` | what was captured, and the row counts a restore is checked against |
 | `SHA256SUMS` | so a damaged file is found before it is restored |
 
@@ -30,7 +30,7 @@ sudo /opt/nexovue/current/nexovue backup
 
 ## Off the server
 
-A backup on the disk it protects is lost with that disk. Point nexovue at any S3-compatible bucket
+A backup on the disk it protects is lost with that disk. Point Nexovue at any S3-compatible bucket
 that is **somewhere else** — AWS S3, Azure (through an S3-compatible gateway), Google Cloud Storage,
 Backblaze, MinIO on another machine — by adding to `/opt/nexovue/nexovue.env`:
 
@@ -65,7 +65,7 @@ The name is one `nexovue backups` lists: a snapshot on the server, or one off it
 checked first. A restore **replaces everything** on the install with the snapshot, so it asks you to type the
 console's address before touching anything. It then stops every service, restores both databases and the
 bucket, checks the result against the manifest — every table's rows, the schema version, and that no
-ingest position points past what Kafka holds — and starts nexovue again.
+ingest position points past what Kafka holds — and starts Nexovue again.
 
 ### Suggested fixes after a restore
 

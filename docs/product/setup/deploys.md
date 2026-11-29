@@ -1,6 +1,6 @@
 # Releases and deploys
 
-nexovue shows each release of each service — when it started, how far it rolled out,
+Nexovue shows each release of each service — when it started, how far it rolled out,
 and how its failure share and latency compare with the version before it. It learns
 about releases in two ways, and you can use either or both:
 
@@ -75,7 +75,7 @@ makes a release, whatever version it names.
 
 ## One project per environment
 
-Use one nexovue project, with its own ingest key and its own deploy secret, for each
+Use one Nexovue project, with its own ingest key and its own deploy secret, for each
 environment: production, staging, and so on. A release compares this environment's
 traffic with itself; two environments in one project mix a staging rollout into
 production's numbers, and a deploy reported for one is shown against the other's
@@ -214,7 +214,7 @@ The signed body is `{"deploys": [ ... ]}`, one to 100 items, and at most 512 KiB
 | `deployed_at` | Yes | When it happened, with a time zone. At most 5 minutes ahead of our clock and at most 7 days behind it, so past deploys older than a week cannot be imported |
 | `state` | No | `started`, `finished` (the default), `failed` or `rolled_back` |
 | `commit_sha` | No | 40 or 64 hexadecimal characters |
-| `url` | No | An `https` link with no username, password, query or fragment, up to 2,048 characters, such as the commit page. nexovue never fetches it |
+| `url` | No | An `https` link with no username, password, query or fragment, up to 2,048 characters, such as the commit page. Nexovue never fetches it |
 | `source` | No | A label of up to 64 characters, `webhook` by default |
 | `metadata` | No | Flat text keys and values, at most 1 KiB |
 
@@ -237,7 +237,7 @@ when the service rarely deploys, can be named its likely place to look, and a ch
 that was told the finding then gets one follow-up saying so
 ([Alert channels](alerts/channels.md#the-follow-up-naming-a-likely-place-to-look)).
 
-**Not yet switched on.** Until nexovue has measured how often these rules are right, no likely cause is named and no follow-up is sent; the facts, their base rates and *Look next* still show.
+**Not yet switched on.** Until Nexovue has measured how often these rules are right, no likely cause is named and no follow-up is sent; the facts, their base rates and *Look next* still show.
 
 - **The clock starts with your first deploy notification.** Until they have run for 7
   days, a deploy is at most "possibly" the place to look, and the page says how few days
@@ -271,9 +271,9 @@ from CI.
 
 ## Counts assume you do not sample before sending
 
-Release numbers count every server request that reaches nexovue. If your SDK or
+Release numbers count every server request that reaches Nexovue. If your SDK or
 Collector samples before sending, every count is short by that factor, and nothing in
-the data shows it. Turn sampling off in the SDK and the Collector; nexovue samples what
+the data shows it. Turn sampling off in the SDK and the Collector; Nexovue samples what
 it stores after counting.
 
 ## Rotating a secret, and removing what a leaked one sent
@@ -306,7 +306,7 @@ higher* from the same stored reading. Deleting the chosen channel turns the summ
 
 Your pipeline can read the same comparison the release page shows and decide for
 itself. The deploy's answer carries each item's `release_id`; wait for the rollout,
-then read it with an API token ([api.md](api.md)):
+then read it with an API token ([Reading your data: the API and the MCP server](api.md)):
 
 ```bash
 sleep 600

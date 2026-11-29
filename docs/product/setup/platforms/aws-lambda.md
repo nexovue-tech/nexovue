@@ -38,7 +38,7 @@ AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-instrument  # Python
 your handler. The layer provides the script; the variable is how Lambda finds
 it.
 
-### Point the Collector at nexovue
+### Point the Collector at Nexovue
 
 The extension's Collector receives on `localhost:4318` and needs a config saying
 where to forward. Put a `collector.yaml` at the root of your deployment package:
@@ -103,7 +103,7 @@ trace.get_tracer_provider().force_flush()
 ```
 
 This is simpler to reason about and it costs latency on every invocation: the
-handler now waits for an HTTPS round trip to nexovue before returning. For a
+handler now waits for an HTTPS round trip to Nexovue before returning. For a
 function behind an API Gateway serving a user, that is real. For a queue
 consumer or a scheduled job, it is usually not.
 
@@ -136,7 +136,7 @@ If cold start latency is the constraint, Option 2 with a manually configured SDK
 and only the instrumentation you actually need is lighter than the full
 automatic bundle.
 
-## What to expect in nexovue
+## What to expect in Nexovue
 
 A Lambda trace usually starts at API Gateway or at the event source rather than
 in your function, so the function's span has a parent it did not create. That is

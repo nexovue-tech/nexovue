@@ -22,7 +22,7 @@ enough has not been measured on a 16 GB server. Most services use well under the
 | Tracker connections (`scheduler-connections`), only while `NEXOVUE_CONNECTIONS=yes` | 384 MB ceiling. **Read once, indicatively (2026-11-22):** about 250 MB of proportional memory for the worker, its forkserver and three children after a job each, read from the processes on a shared 4-CPU development VM, not from the container on a real server | — |
 | AI explanations, chat and suggested fixes (`scheduler-insight`), idle until an organization turns AI on | 768 MB ceiling: eight children kept under 48 MiB each beside the parent and forkserver. **Read once, indicatively (2026-11-22):** a peak of 318 MiB of proportional memory for the worker, its forkserver and all eight children, with four chat questions running at once for 10 minutes, each making eight 7-day reads (F4 T8.1); read from the processes on a shared 4-CPU development VM, not from the container on a real server, with no wording or suggested-fix job beside them | `SCHEDULER_INSIGHT_REPLICAS=0` runs with no AI container at all |
 
-**Case timelines (F22).** One case's timeline is one Postgres read. At the largest case nexovue
+**Case timelines (F22).** One case's timeline is one Postgres read. At the largest case Nexovue
 allows (90 days kept alive, a recurrence joining every 4 hours, 500 notes of 4,000 characters,
 beside 150,000 other events), the console's first page took a median of 20 to 37 ms and the
 oldest page 5 to 6 ms, over three runs of 50 reads (`tools/detection-seed/timeline_seed.py`,
@@ -43,7 +43,7 @@ read took a median of 0.4 seconds with one question running and 1.3 seconds with
 about 800 MiB each time. Detection and alerts read the same server; whether they keep their
 minute under this is measured on the fault bed (F4 AC80), not here.
 
-A local model (Ollama, for example) is not in these figures: it runs outside nexovue, and needs its
+A local model (Ollama, for example) is not in these figures: it runs outside Nexovue, and needs its
 own memory on top.
 
 **Two settings that move together.** ClickHouse caps itself below its container's ceiling, and the
@@ -113,7 +113,7 @@ The bundled object store holds uploaded source maps and check files, up to 100 G
 
 One Kafka broker is the default. If it stops — a crash, a full disk — telemetry is refused until it
 returns; nothing already accepted is lost. With **`NEXOVUE_KAFKA_BROKERS=3`** set before the first
-install, nexovue runs three, keeps every record on three of them, and accepts a write once two hold it,
+install, Nexovue runs three, keeps every record on three of them, and accepts a write once two hold it,
 so any one can stop without losing or refusing anything. It costs two more Kafka ceilings of memory.
 
 On one server the three share its disk and power, so this guards against a broker failing, not the
@@ -123,4 +123,4 @@ moving an install from one broker to three means reassigning them by hand — as
 ## The quickstart
 
 `./nexovue quickstart` sets smaller ceilings — about 8 GB in total, far less in use — so it fits in
-Docker Desktop's default. It is for trying nexovue, not for any amount of real traffic.
+Docker Desktop's default. It is for trying Nexovue, not for any amount of real traffic.

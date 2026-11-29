@@ -74,13 +74,13 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 interpolated by Compose first. That difference is why a `$` in a value behaves
 differently between the two, and why the file above needs no escaping.
 
-## Pointing at a local nexovue
+## Pointing at a local Nexovue
 
 Containers on a Compose network reach your host through `host.docker.internal`
 on Docker Desktop:
 
 ```
-NEXOVUE_ENDPOINT=http://host.docker.internal:14318
+NEXOVUE_ENDPOINT=http://host.docker.internal:4318
 ```
 
 On plain Linux Docker that name does not exist unless you add it:
@@ -93,13 +93,13 @@ services:
 ```
 
 `localhost` inside a container is the container. Pointing an exporter at
-`http://localhost:14318` from inside one is the most common way to send nothing
+`http://localhost:4318` from inside one is the most common way to send nothing
 and see no error.
 
 ## Adding a Collector
 
 If you run several services in one Compose project, a Collector between them and
-nexovue is worth the extra container: your services then export to
+Nexovue is worth the extra container: your services then export to
 `http://collector:4318` with no key at all, and only the Collector holds the
 credential.
 
@@ -122,5 +122,5 @@ services:
 ```
 
 Pin the Collector image to a released version rather than `latest` before this
-reaches anything you care about. [collector.md](../collector.md) has the
+reaches anything you care about. [Using an OpenTelemetry Collector](../collector.md) has the
 Collector's own configuration and the reasons you might want one.

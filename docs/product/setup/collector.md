@@ -1,7 +1,7 @@
 # Using an OpenTelemetry Collector
 
 A Collector is a process that receives telemetry, does something to it, and
-sends it on. It is not required — every SDK can export to nexovue directly — and
+sends it on. It is not required — every SDK can export to Nexovue directly — and
 for a single service it is a container you do not need.
 
 It starts earning its keep at around the third service, and there are four
@@ -15,7 +15,7 @@ every service.
 it to two places during a migration, is a config change rather than a fleet-wide
 redeploy.
 
-**It buffers.** If the network to nexovue is down for ten minutes, a Collector
+**It buffers.** If the network to Nexovue is down for ten minutes, a Collector
 with a persistent queue holds the data and delivers it when the network returns.
 An SDK's in-process buffer holds a few seconds and then drops.
 
@@ -62,10 +62,10 @@ service:
       exporters: [otlphttp/nexovue]
 ```
 
-Four things in there are specific to nexovue.
+Four things in there are specific to Nexovue.
 
 **`otlphttp`, not `otlp`.** The exporter named `otlp` in a Collector config is
-the gRPC one. nexovue does not publish a gRPC port on the hosted endpoint today,
+the gRPC one. Nexovue does not publish a gRPC port on the hosted endpoint today,
 so it is `otlphttp`. Your services can still speak gRPC *to the Collector* — the
 receiver block above accepts both — and the Collector translates.
 
@@ -76,29 +76,29 @@ receiver block above accepts both — and the Collector translates.
 **`${env:NEXOVUE_KEY}` rather than the key itself.** A Collector config is a file
 you will commit. The key comes from the environment.
 
-**`send_batch_max_size`.** nexovue refuses a request larger than 4 MiB
+**`send_batch_max_size`.** Nexovue refuses a request larger than 4 MiB
 compressed, or 16 MiB once decompressed, with a 413. The Collector does not know
 that limit and will happily assemble a batch past it, which then fails on every
 retry. A ceiling on the batch is what stops one enormous trace becoming a
 permanent export failure.
 
-`otlphttp` compresses with gzip by default, which nexovue accepts. Leave it on.
+`otlphttp` compresses with gzip by default, which Nexovue accepts. Leave it on.
 
 ## Do not sample in the Collector
 
 This is the one that costs you something you cannot get back.
 
-nexovue derives your request counts, error counts and latency percentiles at
+Nexovue derives your request counts, error counts and latency percentiles at
 ingest, from everything that arrives, and samples afterwards for storage. That
 is why the rates on every screen are exact even though only a fraction of traces
 are kept: the counting happens before the discarding.
 
 A `tail_sampling` or `probabilistic_sampler` processor in your Collector discards
-traces *before* nexovue ever sees them. The counters then count the sample rather
+traces *before* Nexovue ever sees them. The counters then count the sample rather
 than the traffic, and every rate in the console is wrong by whatever factor you
 sampled at — silently, because nothing anywhere knows what was dropped upstream.
 
-Send everything. nexovue keeps every errored trace, every trace over 2 seconds,
+Send everything. Nexovue keeps every errored trace, every trace over 2 seconds,
 one healthy trace in ten, and the first 100 traces a project ever sends. If
 those thresholds are not what you want, change them under **Settings →
 Projects** rather than in the Collector.
@@ -137,7 +137,7 @@ service:
 `storage: file_storage` is what makes the queue survive a Collector restart.
 Without it the queue is in memory and a restart loses whatever was waiting.
 
-nexovue sends a `Retry-After` header on every refusal where waiting actually
+Nexovue sends a `Retry-After` header on every refusal where waiting actually
 helps, and the Collector honours it.
 
 **A 429 with no `Retry-After` means something different**, and it is worth
@@ -166,7 +166,7 @@ afternoon.
 `k8sattributes` needs a ServiceAccount with read access to pods, and it fills in
 pod name, namespace, node and workload for everything passing through — which is
 the thing that removes the per-Deployment `fieldRef` block from
-[kubernetes.md](platforms/kubernetes.md).
+[Kubernetes](platforms/kubernetes.md).
 
 ## Protecting the Collector from itself
 
@@ -220,7 +220,7 @@ applies backpressure to the pipeline feeding both. Each exporter having its own
 | Sidecar, one per pod or task | Per-service isolation, no shared failure domain. Most containers, most cost |
 | DaemonSet, one per node | The usual Kubernetes answer. Node-local, collects host metrics too |
 | Deployment, a few replicas behind a service | Central processing, tail sampling, fan-out. Needs to be sized and watched |
-| One process on the host | EC2 and bare metal. See [aws-ec2-and-bare-metal.md](platforms/aws-ec2-and-bare-metal.md) |
+| One process on the host | EC2 and bare metal. See [AWS EC2 and bare metal](platforms/aws-ec2-and-bare-metal.md) |
 
 A node-local Collector plus, where you need it, a central one behind it is the
 arrangement most estates end up at. Start with one and add the second when you
@@ -251,8 +251,8 @@ service:
 ```
 
 `otelcol_receiver_accepted_spans` going up and `otelcol_exporter_sent_spans`
-staying flat means the problem is between the Collector and nexovue —
+staying flat means the problem is between the Collector and Nexovue —
 credential, network, or endpoint. Both flat means your services are not reaching
 the Collector, and nothing past it is worth looking at yet.
 
-[troubleshooting.md](troubleshooting.md) covers the rest.
+[Nothing has arrived](troubleshooting.md) covers the rest.

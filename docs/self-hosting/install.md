@@ -1,11 +1,11 @@
-# Installing nexovue on your own server
+# Installing Nexovue on your own server
 
-nexovue runs on one Linux server with Docker. One command installs it, and the same command upgrades,
+Nexovue runs on one Linux server with Docker. One command installs it, and the same command upgrades,
 rolls back, backs up and restores it. This guide is for the person who runs that server.
 
 ## Try it first, on a laptop
 
-To see nexovue before giving it a server, unpack the kit on any machine with Docker Desktop (8 GB of
+To see Nexovue before giving it a server, unpack the kit on any machine with Docker Desktop (8 GB of
 memory for Docker) and run:
 
 ```bash
@@ -30,13 +30,13 @@ and everything it recorded.
 | Disk | 40 GB free where Docker keeps its data, more as telemetry accumulates ([sizing](sizing.md)) |
 | Docker | Docker Engine 24 or newer, with the Compose plugin 2.24 or newer |
 | Two DNS names | one for the console (`nexovue.example.com`), one where applications send telemetry (`ingest.nexovue.example.com`), both pointing at the server |
-| Ports | 80 and 443 open to your users and applications; nexovue obtains certificates for both names itself |
+| Ports | 80 and 443 open to your users and applications; Nexovue obtains certificates for both names itself |
 | A place for backups | any S3-compatible bucket that is **not on this server** ([backup](backup.md)) |
 
 Two names rather than one: a sign-in cookie set for one name must never travel with telemetry sent to
 the other.
 
-**One install per Postgres server.** If you use a Postgres of your own, do not point a second nexovue
+**One install per Postgres server.** If you use a Postgres of your own, do not point a second Nexovue
 install at the same server, even in another database. `setup` creates the narrow accounts
 `nexovue_insight` and `nexovue_connections` under fixed names, and a Postgres account belongs to the
 whole server, not one database. A second install's `setup` would reset the first install's passwords
@@ -56,7 +56,7 @@ sudo bash install.sh
 ```
 
 `install.sh` downloads that release's kit, checks it against the release's `SHA256SUMS`, and runs
-`nexovue install`; on a server where nexovue is already installed, it runs `nexovue upgrade` instead.
+`nexovue install`; on a server where Nexovue is already installed, it runs `nexovue upgrade` instead.
 For a particular version, take `install.sh` from that version's release page instead of `latest`.
 
 `curl … | sudo bash` works too, but runs code as root that nobody has read; many security teams forbid
@@ -114,7 +114,7 @@ cd nexovue-X.Y.Z
 sudo ./nexovue install --offline
 ```
 
-The bundle holds every image nexovue runs. The installer checks each file against the bundle's
+The bundle holds every image Nexovue runs. The installer checks each file against the bundle's
 `SHA256SUMS` before loading anything, and never contacts a registry. Certificates still need a
 certificate authority your server can reach; see *Certificates* below.
 
@@ -133,7 +133,7 @@ cosign verify-blob nexovue-X.Y.Z.tar.gz \
 
 - **Backups.** Set `BACKUP_S3_*` in `nexovue.env` ([backup](backup.md)). Until then backups stay on the
   same disk as the data, which protects against nothing that loses the disk.
-- **Email.** Without a mail provider nexovue cannot send invitations, password resets or alert emails;
+- **Email.** Without a mail provider Nexovue cannot send invitations, password resets or alert emails;
   everything else works. Set `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_SENDING_DOMAIN` and
   `EMAIL_FROM_ADDRESS` in `nexovue.env`, then run `sudo ./nexovue install` again to apply them.
 - **Teammates** join by invitation from the console. Public sign-up is closed (`SIGNUP_ENABLED=false`).
@@ -143,7 +143,7 @@ cosign verify-blob nexovue-X.Y.Z.tar.gz \
   and chat finds runbooks and fact lines by keyword only, which `/settings/ai` says. To add it later,
   run `CREATE EXTENSION vector;` as a superuser, then `nexovue setup` again.
 - **Monitoring.** `NEXOVUE_MONITORING=yes` in `nexovue.env` runs Prometheus and Alertmanager beside
-  nexovue with its alert rules; name where alerts go in `monitoring/alertmanager.yml`. Or point your own
+  Nexovue with its alert rules; name where alerts go in `monitoring/alertmanager.yml`. Or point your own
   monitor at the same endpoints and rules (`monitoring/`).
 
 Changing a setting in `nexovue.env` and running `sudo ./nexovue install` again applies it. The install
@@ -151,12 +151,12 @@ keeps every secret it generated the first time: they are what the databases were
 
 **Your own changes** — a different port, your own certificates, a proxy in front — belong in a Compose
 file of your own, named in `NEXOVUE_EXTRA_COMPOSE` (a full path; several separated by spaces). It is
-applied after nexovue's files, and an upgrade leaves it alone. Editing nexovue's own files is undone by
+applied after Nexovue's files, and an upgrade leaves it alone. Editing Nexovue's own files is undone by
 the next upgrade.
 
 ## Certificates
 
-nexovue's edge (Caddy) obtains a certificate for each name from Let's Encrypt the first time it is
+Nexovue's edge (Caddy) obtains a certificate for each name from Let's Encrypt the first time it is
 asked for that name, and renews it. That needs both names to resolve to this server and ports 80 and 443
 reachable from the internet. A server with no internet access needs your own certificates; that set-up
 is not yet automated — ask us.

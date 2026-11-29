@@ -1,6 +1,6 @@
 # Reliability targets (SLOs)
 
-A reliability target says how much of your traffic may fail over a stretch of time. nexovue counts real
+A reliability target says how much of your traffic may fail over a stretch of time. Nexovue counts real
 requests against it, shows how much failure is still allowed (the error budget), tells you when it is being
 used up too fast, and keeps a figure for each past month. The page is **Reliability targets** in the sidebar.
 
@@ -36,12 +36,12 @@ Read this before quoting a figure.
 
 - **Requests that never reached a service.** A request rejected by a load balancer or gateway before your
   service saw it is not counted. Add a check for that.
-- **Requests you sample before sending.** If you sample before the data reaches nexovue, the counts are of
+- **Requests you sample before sending.** If you sample before the data reaches Nexovue, the counts are of
   your sample. The form asks, and a target created with "yes" starts with alerts off.
 - **Browser data.** Spans sent with a browser key count in no figure here.
 - **Services past the cap.** An organization counts at most 2,000 service names a minute, keeping the busiest.
   A service left out shows as *not counted for N minutes*, never as quiet.
-- **Time nexovue may have lost.** The screen tells *quiet* (no requests came) from *may have lost* (nexovue's
+- **Time Nexovue may have lost.** The screen tells *quiet* (no requests came) from *may have lost* (Nexovue's
   own intake failed). Neither is counted as good.
 - **Planned work, unless you leave it out.** An exclusion removes a stretch of up to 7 days, visibly: everyone
   gets a notice and the reason shows. It is visible, not preventable.
@@ -50,7 +50,7 @@ Read this before quoting a figure.
 - **Health checks and background jobs** count as good requests on a service target unless you leave
   them out; the form leaves `GET /health` out of availability targets to begin with.
 
-These figures are measurements of requests nexovue received. They are not a contract figure, and nexovue does
+These figures are measurements of requests Nexovue received. They are not a contract figure, and Nexovue does
 not do SLAs. Share one only with its label, and ask your lawyer before promising anything on it.
 
 ## What you read
@@ -82,12 +82,12 @@ not do SLAs. Share one only with its label, and ask your lawyer before promising
   **Setting a target adds alerts**, and a burn with no finding sends its own. The warning that the
   allowance has run out and the notice of an exclusion are never held back. Webhooks are never held back.
 - **Snoozing** a service holds its burn messages and does not stop failures counting.
-- **When nexovue goes blind.** If a project's targets have not been judged for 15 minutes, one critical message
+- **When Nexovue goes blind.** If a project's targets have not been judged for 15 minutes, one critical message
   goes to the channels its rules name, or to the owners, and one when judging returns.
 
 ## What leaves the server
 
-A message carries a label nexovue composes: the service, route or check name, the objective and the window,
+A message carries a label Nexovue composes: the service, route or check name, the objective and the window,
 such as "payment availability, 99.9% over 28 days". Those names come from your telemetry or your checks. The
 **name and description you type for a target never leave the server**: not in a message, an incident, an
 audit entry or a webhook. They are shown to people in your organization. Anyone you give a read token can read
@@ -97,11 +97,11 @@ targets and their budgets through the API, and the MCP server marks every name i
 
 There is no import and no export of targets, and API tokens only read. A target cannot be defined in code in
 this version; tell us if that decides it for you. If you run Prometheus with Sloth or Pyrra, you can keep them:
-nexovue's figures come from its own rollups and do not read your Prometheus.
+Nexovue's figures come from its own rollups and do not read your Prometheus.
 
 ## An outside heartbeat
 
-If nexovue itself is down, nothing inside it can tell you, and a burn cannot reach you. Run a monitor outside
+If Nexovue itself is down, nothing inside it can tell you, and a burn cannot reach you. Run a monitor outside
 the install that requests your console's address every few minutes and tells you when it stops answering. Any
 outside monitoring service does this. This advice has not been tried against a real install.
 

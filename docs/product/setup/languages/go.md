@@ -25,7 +25,7 @@ the environment. Either remove the option or change the literal — the variable
 alone will not move anything.
 
 If your exporter is `otlptracegrpc`, change the import to `otlptracehttp`.
-nexovue does not publish a gRPC port on the hosted endpoint today.
+Nexovue does not publish a gRPC port on the hosted endpoint today.
 
 ## Starting from nothing
 
@@ -140,7 +140,7 @@ OTEL_EXPORTER_OTLP_HEADERS=x-nexovue-key=nvk_live_xxxxxxxxxxxxxxxxxxxxxx
 
 `service.version` comes from your build — the image tag or commit your deploy already
 knows, put into the variable where you deploy, never a fixed value such as `latest`. It is
-how releases appear in nexovue with no other setup; [deploys.md](../deploys.md) shows it
+how releases appear in Nexovue with no other setup; [Releases and deploys](../deploys.md) shows it
 for Kubernetes, Docker and systemd.
 
 `resource.WithFromEnv()` is what reads `OTEL_SERVICE_NAME` and
@@ -174,7 +174,7 @@ func Settle(ctx context.Context, order Order) error {
 `defer span.End()` on the line after `Start`, always. A span that is never ended
 is never exported, and the trace it belongs to waits for it.
 
-`SetStatus(codes.Error, ...)` is worth the line: nexovue keeps every errored
+`SetStatus(codes.Error, ...)` is worth the line: Nexovue keeps every errored
 trace whatever the sampling rate says, so marking the error is what guarantees
 the trace is there when you go looking for it.
 

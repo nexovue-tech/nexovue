@@ -83,11 +83,11 @@ Same ordering rule: the referenced variables are declared before the line that
 uses them, so `OTEL_RESOURCE_ATTRIBUTES` comes last. `{{ .Values.image.tag }}` is Helm's;
 without Helm, put the tag there from your pipeline.
 
-`service.version` is what lets nexovue separate "the service is slow" from "the
+`service.version` is what lets Nexovue separate "the service is slow" from "the
 release we shipped at 14:00 is slow", and it is how releases appear with no deploy
 step at all. Set it from the image tag your deploy already knows — the Helm value above,
 or a Kustomize-generated ConfigMap — never a fixed value such as `latest`, which reads as
-one release that never ends. [deploys.md](../deploys.md) has both, and how to report
+one release that never ends. [Releases and deploys](../deploys.md) has both, and how to report
 deploys from CI as well.
 
 ## The OpenTelemetry Operator
@@ -150,7 +150,7 @@ Workloads then export to it with no credential:
               value: http://otel-collector.observability.svc.cluster.local:4318
 ```
 
-[collector.md](../collector.md) has the configuration, and the
+[Using an OpenTelemetry Collector](../collector.md) has the configuration, and the
 `k8sattributes` processor that fills in pod, namespace and node metadata for
 every workload without the `fieldRef` block above.
 

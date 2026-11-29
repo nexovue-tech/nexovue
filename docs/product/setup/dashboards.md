@@ -11,7 +11,7 @@ customer-sized install.
 
 - Up to **30 panels**, a document of at most **64 KiB**, and at most **5 links** on the page.
 - A panel is one of a **fixed list**, picked in the builder. There is no query language and no free-form SQL,
-  on purpose: every read is a statement nexovue wrote, bound to your project, so a dashboard cannot read
+  on purpose: every read is a statement Nexovue wrote, bound to your project, so a dashboard cannot read
   another customer's data or run an expensive query by accident.
 - The list: over time, a project, a service, an endpoint, the top services or nodes, a node, a check, a database
   statement, a chosen metric series; tables of services, endpoints, errors, dependencies, database statements and
@@ -58,7 +58,7 @@ test holds this for the imports of both packages. There are **no public links** 
 
 Service names, endpoint names, metric attribute values and notes are shown as they were sent. A hostile or odd
 value is shown as literal characters (a right-to-left control shows as `[U+202E]`) and nothing in it runs. If
-your telemetry puts personal data in a label, it will show on a dashboard that reads it; nexovue does not
+your telemetry puts personal data in a label, it will show on a dashboard that reads it; Nexovue does not
 mask labels.
 
 **A note is read by everyone in the organization.** On a hosted install, support can also read it while an owner
@@ -87,7 +87,7 @@ taken before the purge until that backup expires.
 ## Not in this version
 
 No query language, no public links, no dashboards as code, no import of another tool's dashboard files, and no
-AI that writes dashboards. A dashboard can be exported and imported as a nexovue file (64 KiB, checked as data
+AI that writes dashboards. A dashboard can be exported and imported as a Nexovue file (64 KiB, checked as data
 and never run, opened as an unsaved draft).
 
 ## Starting points

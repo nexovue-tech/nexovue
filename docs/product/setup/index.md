@@ -1,7 +1,7 @@
-# Sending data to nexovue
+# Sending data to Nexovue
 
-nexovue accepts OpenTelemetry. There is no nexovue agent to install and no
-nexovue SDK to import on the server side: the endpoint speaks OTLP, which is the
+Nexovue accepts OpenTelemetry. There is no Nexovue agent to install and no
+Nexovue SDK to import on the server side: the endpoint speaks OTLP, which is the
 same protocol every OpenTelemetry SDK, the OpenTelemetry Collector and most
 other observability tools already speak.
 
@@ -10,53 +10,53 @@ to go next.
 
 | Where you are | Start here |
 |---|---|
-| Your service already exports OpenTelemetry somewhere | [already-instrumented.md](already-instrumented.md) — two variables, a restart, done |
-| Your service has never been instrumented | Your language's page under [languages/](#languages) |
-| You run an OpenTelemetry Collector | [collector.md](collector.md) |
-| You want page-load, web-vital and JavaScript-error data from a browser | [browser.md](browser.md) |
+| Your service already exports OpenTelemetry somewhere | [If you already export OpenTelemetry](already-instrumented.md) — two variables, a restart, done |
+| Your service has never been instrumented | Your language's page under [Languages](#languages) |
+| You run an OpenTelemetry Collector | [Using an OpenTelemetry Collector](collector.md) |
+| You want page-load, web-vital and JavaScript-error data from a browser | [Browser monitoring](browser.md) |
+| You have set it all up and nothing has arrived | [Nothing has arrived](troubleshooting.md) |
+| You want to know what a finding is, and how one becomes a case | [Findings and cases](findings.md) — the Findings list, a finding's page, cases, and what a finding does not do yet |
+| You want releases, and deploys reported from CI | [Releases and deploys](deploys.md) — a build id in `service.version`, or a signed step in your pipeline |
+| You want to say how much failure a service may have, and be told when it is running out | [Reliability targets (SLOs)](reliability-targets.md) — targets, what they do not measure, and where their alerts go |
+| You want a case's work to follow a GitHub issue (self-hosted) | [GitHub issues for cases](trackers/github.md) — what crosses, what stays in GitHub, and how to connect |
+| You want to connect your own AI provider or model (self-hosted, optional, off by default) | [Connecting your AI provider](ai.md) — the connection chat and suggested fixes use, and what is sent |
+| You want to ask questions about your telemetry in a panel beside each screen (self-hosted, optional, off by default) | [Ask: chat about your telemetry](chat.md) — what is sent, turning it on, runbooks, and a model on your own network |
+| You want AI to suggest a change to your code on a finding (self-hosted, GitHub.com) | [Suggested fixes from AI](ai-suggested-fixes.md) — what is sent, what is not checked, and what to protect first |
+| You want to *read* your data from a script, CI or an AI assistant | [The API and the MCP server](api.md) — API tokens, the read surface, the MCP server |
 | You want to see which code a service spends its CPU and memory in | [Continuous profiling](profiling/continuous-profiling.md) (preview) |
-| You want to *read* your data from a script, CI or an AI assistant | [api.md](api.md) — API tokens, the read surface, the MCP server |
-| You want to know what a finding is, and how one goes from a case to a GitHub issue and a pull request | [findings.md](findings.md) — the Findings list, a finding's page, cases, and what a finding does not do yet |
-| You want releases, and deploys reported from CI | [deploys.md](deploys.md) — a build id in `service.version`, or a signed step in your pipeline |
-| You want plainer wording of a finding's facts from your own AI account or model (optional, off by default) | [ai.md](ai.md) |
-| You want a case's work to follow a GitHub issue (self-hosted) | [trackers/github.md](trackers/github.md) — what crosses, what stays in GitHub, and how to connect |
-| You want to ask questions about your telemetry in a panel beside each screen (self-hosted, optional, off by default) | [chat.md](chat.md) — what is sent, turning it on, runbooks, and a model on your own network |
-| You want AI to suggest a change to your code on a finding (self-hosted, GitHub.com) | [ai-suggested-fixes.md](ai-suggested-fixes.md) — what is sent, what is not checked, and what to protect first |
-| You want to say how much failure a service may have, and be told when it is running out | [reliability-targets.md](reliability-targets.md) — targets (SLOs), what they do not measure, and where their alerts go |
-| You have set it all up and nothing has arrived | [troubleshooting.md](troubleshooting.md) |
 
 ## The two variables
 
 Everything on the server side comes down to these, and they are the standard
-OpenTelemetry variables rather than nexovue's own. An SDK, a Collector or a
-language agent reads them without knowing nexovue exists.
+OpenTelemetry variables rather than Nexovue's own. An SDK, a Collector or a
+language agent reads them without knowing Nexovue exists.
 
 ```
 OTEL_EXPORTER_OTLP_ENDPOINT=https://ingest.nexovue.com
 OTEL_EXPORTER_OTLP_HEADERS=x-nexovue-key=nvk_live_xxxxxxxxxxxxxxxxxxxxxx
 ```
 
-**`OTEL_EXPORTER_OTLP_ENDPOINT`** is the base URL of the nexovue receiver. It is
+**`OTEL_EXPORTER_OTLP_ENDPOINT`** is the base URL of the Nexovue receiver. It is
 a base, not a full path: an OpenTelemetry SDK appends `/v1/traces`, `/v1/logs`
 or `/v1/metrics` to it itself. Adding the path yourself produces
 `/v1/traces/v1/traces`, which is a 404.
 
 The console shows you the exact value when you sign up, and again on the
-onboarding screen. `https://ingest.nexovue.com` above is an example. In local
-development the receiver's published port is `http://localhost:14318`.
+onboarding screen. `https://ingest.nexovue.com` above is an example. On a
+quickstart install on your own machine it is `http://localhost:4318`.
 
 > **Use the endpoint your own console shows you.** `https://ingest.nexovue.com`
 > is the example written throughout this section; the address your account was
 > given is on the onboarding screen and under **Settings → Ingest keys**, and it
-> is the one to copy. In local development it is `http://localhost:14318`.
+> is the one to copy. On a quickstart install it is `http://localhost:4318`.
 
 **`OTEL_EXPORTER_OTLP_HEADERS`** carries your ingest key in the header
 `x-nexovue-key`. The variable holds a comma-separated list of `name=value`
 pairs, so the whole value is `x-nexovue-key=` followed by the key. The key
 begins `nvk_live_` and is 31 characters in total.
 
-The key is shown once, at the moment it is created, and never again. nexovue
-stores a SHA-256 hash of it, so nobody — including nexovue — can read it back.
+The key is shown once, at the moment it is created, and never again. Nexovue
+stores a SHA-256 hash of it, so nobody — including Nexovue — can read it back.
 If you lose it, revoke that key under **Settings → Ingest keys** and mint another.
 
 ### The third variable you will probably need
@@ -91,7 +91,7 @@ import fixes the protocol, so the variable changes nothing either way.
 
 Refusals come back as a `google.rpc.Status` — OTLP's own error shape, which
 every OpenTelemetry exporter already understands — and carry a `Retry-After`
-header whenever waiting will actually help. [troubleshooting.md](troubleshooting.md)
+header whenever waiting will actually help. [Nothing has arrived](troubleshooting.md)
 lists what each status code means.
 
 ### OTLP over gRPC
@@ -119,9 +119,9 @@ exports OpenTelemetry, and the full path from nothing.
 - [Go](languages/go.md)
 - [Java](languages/java.md)
 
-Nothing here is nexovue-specific beyond the two variables. If your language is
+Nothing here is Nexovue-specific beyond the two variables. If your language is
 not listed, its OpenTelemetry SDK reads the same variables, and
-[already-instrumented.md](already-instrumented.md) is the whole of what nexovue
+[If you already export OpenTelemetry](already-instrumented.md) is the whole of what Nexovue
 adds.
 
 ## Platforms
@@ -145,4 +145,4 @@ rather than a literal in a config file.
 
 The browser is the exception, and it is a different key: a page cannot hold a
 secret, so browser monitoring uses a public site key restricted by origin. See
-[browser.md](browser.md).
+[Browser monitoring](browser.md).
