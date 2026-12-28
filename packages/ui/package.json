@@ -18,9 +18,9 @@
     "test": "node scripts/verify-contrast.js && node scripts/verify-tokens.js"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/ibm-plex-sans": "5.3.0",
-    "@fontsource/ibm-plex-serif": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/ibm-plex-serif": "5.3.1",
     "apca-w3": "0.1.9",
     "culori": "4.0.2"
   }
